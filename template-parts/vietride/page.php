@@ -52,8 +52,19 @@ $item = $route_meta['item'] ?? array();
 <?php get_template_part('template-parts/vietride/guide-rental-link', null, array('path'=>vr_route())); ?>
 <div class="vr-answer vr-guide-prose"><?php echo vr_format_guide_body($item['body']); ?></div></article>
 <?php else: ?>
-<article><p class="vr-kicker"><?php echo esc_html($item['category']); ?> · 1 min read</p><h1><?php echo esc_html($route_meta['title']); ?></h1><p class="vr-lead"><?php echo esc_html($item['intro']); ?></p><?php echo vr_image_html('img/'.$item['photo'],$item['alt'],array('class'=>'vr-landscape','width'=>1000,'height'=>540,'sizes'=>'(min-width: 1200px) 1168px, calc(100vw - 40px)','fetchpriority'=>'high')); ?>
-<div class="vr-split vr-subsection"><div><?php foreach($item['sections'] as $title=>$copy): ?><h2><?php echo esc_html($title); ?></h2><p><?php echo esc_html($copy); ?></p><?php endforeach; ?><a href="<?php echo esc_url($item['source']); ?>">Photography & destination information · Vietnam Tourism</a></div>
-<aside><h2>Take the map</h2><?php foreach($item['maps'] as $i=>$map): ?><a href="<?php echo vr_asset('img/'.$map); ?>"><?php echo vr_image_html('img/'.$map,$item['title'].' route map, sheet '.($i+1),array('width'=>600,'height'=>360,'loading'=>'lazy','sizes'=>'(min-width: 1200px) 536px, (min-width: 768px) 48vw, calc(100vw - 40px)')); ?></a><?php endforeach; ?><a class="vr-btn" href="<?php echo esc_url($item['pdf']); ?>">Open the route PDF <?php vr_icon('map'); ?></a></aside></div>
+<article><p class="vr-kicker"><?php echo esc_html($item['category']); ?> · 2 min read</p><h1><?php echo esc_html($route_meta['title']); ?></h1><p class="vr-lead"><?php echo esc_html($item['intro']); ?></p><?php echo vr_image_html('img/'.$item['photo'],$item['alt'],array('class'=>'vr-landscape','width'=>1000,'height'=>540,'sizes'=>'(min-width: 1200px) 1168px, calc(100vw - 40px)','fetchpriority'=>'high')); ?>
+<div class="vr-split vr-subsection">
+<div>
+<?php foreach ( $item['sections'] as $section => $entries ) : ?>
+	<h2><?php echo esc_html( $section ); ?></h2>
+	<ul>
+	<?php foreach ( $entries as $heading => $copy ) : ?>
+		<li><p><strong><?php echo esc_html( $heading ); ?>:</strong> <?php echo esc_html( $copy ); ?></p></li>
+	<?php endforeach; ?>
+	</ul>
+<?php endforeach; ?>
+<a href="<?php echo esc_url($item['source']); ?>">Photography & destination information · Vietnam Tourism</a>
+</div>
+<aside><h2>Take the map</h2><?php foreach($item['maps'] as $i=>$map): ?><a href="<?php echo vr_asset('img/'.$map); ?>"><?php echo vr_image_html('img/'.$map,$item['title'].' route map, sheet '.($i+1),array('width'=>600,'height'=>360,'loading'=>'lazy','sizes'=>'(min-width: 1200px) 536px, (min-width: 768px) 48vw, calc(100vw - 40px)')); ?></a><?php endforeach; ?><a class="vr-btn" href="<?php echo esc_url($item['pdf']); ?>"><?php echo esc_html( $item['pdf_label'] ?? 'Open the route PDF' ); ?> <?php vr_icon('map'); ?></a></aside></div>
 <div class="vr-actions"><?php $recommended = vr_pages()['motorbikes/'.$item['bike']] ?? null; if ($recommended) { vr_link('See '.$recommended['item']['brand'].' '.$recommended['item']['name'].' rental rates','motorbikes/'.$item['bike'].'/'); } else { vr_link('Explore the rental fleet','motorbikes/'); } vr_link('Check what you need to rent','guides/rental-requirements/'); ?></div></article>
 <?php endif; ?></main><?php get_footer(); ?>

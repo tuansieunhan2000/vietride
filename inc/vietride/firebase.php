@@ -63,7 +63,8 @@ function vr_fb_request( $url, $args = array() ) {
 	$code = wp_remote_retrieve_response_code( $response );
 	if ( $code < 200 || $code >= 300 ) {
 		if ( $code === 401 ) { delete_transient( vr_fb_key( 'token' ) ); }
-		return new WP_Error( 'firebase', 'Firebase returned HTTP ' . $code . '. Check that Firestore/Storage is enabled and the service account has access.' );
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+		return new WP_Error( 'firebase', 'Firebase returned HTTP ' . $code . '. Check that Firestore/Storage is enabled and the service account has access.', $body['error']['status'] ?? '' );
 	}
 	return json_decode( wp_remote_retrieve_body( $response ), true );
 }
@@ -91,22 +92,29 @@ function vr_fb_list() {
 		$response = vr_fb_request( vr_fb_collection() . '?pageSize=100&pageToken=' . rawurlencode( $page ) );
 		if ( is_wp_error( $response ) ) { return $response; }
 		foreach ( $response['documents'] ?? array() as $document ) {
-			$bike = array();
-			foreach ( $document['fields'] ?? array() as $key => $field ) {
-				if ( isset( $field['arrayValue'] ) ) {
-					$bike[$key] = array_column( $field['arrayValue']['values'] ?? array(), 'stringValue' );
-				} else {
-					$bike[$key] = $field['stringValue'] ?? $field['integerValue'] ?? $field['doubleValue'] ?? $field['booleanValue'] ?? '';
-				}
-			}
-			$valid = vr_fb_validate_bike( $bike );
-			if ( is_wp_error( $valid ) ) { return $valid; }
-			$valid['_version'] = $document['updateTime'] ?? '';
-			$bikes[] = $valid;
+			$bike = vr_fb_decode_bike( $document );
+			if ( is_wp_error( $bike ) ) { return $bike; }
+			$bikes[] = $bike;
 		}
 		$page = $response['nextPageToken'] ?? '';
 	} while ( $page );
 	return $bikes;
+}
+function vr_fb_decode_bike( $document ) {
+	$bike = array();
+	foreach ( $document['fields'] ?? array() as $key => $field ) {
+		if ( isset( $field['arrayValue'] ) ) {
+			$bike[$key] = array_column( $field['arrayValue']['values'] ?? array(), 'stringValue' );
+		} else {
+			$bike[$key] = $field['stringValue'] ?? $field['integerValue'] ?? $field['doubleValue'] ?? $field['booleanValue'] ?? '';
+		}
+	}
+	$bike = vr_fb_validate_bike( $bike );
+	if ( ! is_wp_error( $bike ) ) { $bike['_version'] = $document['updateTime'] ?? ''; }
+	return $bike;
+}
+function vr_fb_filter_keys( $filters ) {
+	return array_values( array_intersect( array_keys( vr_fleet_filters() ), array_filter( $filters, 'is_string' ) ) );
 }
 function vr_fb_validate_bike( $input ) {
 	$bike = array();
@@ -144,6 +152,9 @@ function vr_fb_validate_bike( $input ) {
 		}
 	}
 	$bike['published'] = ! isset( $input['published'] ) || (bool) $input['published'];
+	if ( is_array( $input['fleet_filters'] ?? null ) ) {
+		$bike['fleet_filters'] = vr_fb_filter_keys( $input['fleet_filters'] );
+	}
 	return $bike;
 }
 function vr_fb_save( $bike, $create = false, $version = '' ) {
@@ -152,15 +163,38 @@ function vr_fb_save( $bike, $create = false, $version = '' ) {
 	$url = vr_fb_collection() . '/' . rawurlencode( $bike['slug'] );
 	if ( $create ) { $url .= '?currentDocument.exists=false'; }
 	elseif ( $version ) { $url .= '?currentDocument.updateTime=' . rawurlencode( $version ); }
+	$result = vr_fb_patch_bike( $url, vr_fb_fields( $bike ), $create );
+	if ( is_wp_error( $result ) ) { return $result; }
+	$bike['_version'] = $result['updateTime'] ?? '';
+	return $bike;
+}
+function vr_fb_save_filters( $slug, $filters, $version ) {
+	if ( $slug === '' || $version === '' ) {
+		return new WP_Error( 'filters', 'Reload VietRide Bikes before saving these filters.' );
+	}
+	$url = vr_fb_collection() . '/' . rawurlencode( $slug ) . '?updateMask.fieldPaths=fleet_filters&currentDocument.updateTime=' . rawurlencode( $version );
+	$fields = $filters === null ? array() : vr_fb_fields( array( 'fleet_filters' => vr_fb_filter_keys( $filters ) ) );
+	$result = vr_fb_patch_bike( $url, $fields );
+	return is_wp_error( $result ) ? $result : vr_fb_decode_bike( $result );
+}
+function vr_fb_patch_bike( $url, $fields, $create = false ) {
 	$result = vr_fb_request( $url, array(
 		'method' => 'PATCH',
 		'headers' => array( 'Content-Type' => 'application/json' ),
-		'body' => wp_json_encode( array( 'fields' => vr_fb_fields( $bike ) ) ),
+		'body' => wp_json_encode( array( 'fields' => (object) $fields ) ),
 	) );
-	if ( ! is_wp_error( $result ) ) {
-		delete_transient( vr_fb_key( 'bikes' ) );
-		update_option( vr_fb_key( 'active' ), true, false );
+	if ( is_wp_error( $result ) ) {
+		$status = $result->get_error_data();
+		if ( $create && in_array( $status, array( 'ALREADY_EXISTS', 'FAILED_PRECONDITION' ), true ) ) {
+			return new WP_Error( 'slug_exists', 'That URL slug is already in use. Enter a different slug and try again.' );
+		}
+		if ( ! $create && in_array( $status, array( 'FAILED_PRECONDITION', 'NOT_FOUND', 'ABORTED' ), true ) ) {
+			return new WP_Error( 'stale_bike', 'This bike changed after you opened it. Copy any unsaved changes, reload VietRide Bikes, and open the latest version.' );
+		}
+		return $result;
 	}
+	delete_transient( vr_fb_key( 'bikes' ) );
+	update_option( vr_fb_key( 'active' ), true, false );
 	return $result;
 }
 function vr_firebase_bikes( $fallback ) {

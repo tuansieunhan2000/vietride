@@ -8,9 +8,9 @@ The original has 19 questions in this order:
 - Scooter Essentials: 6 questions
 - Rental Rundown: 9 questions
 
-`inc/vietride/guides.json` contains the original question text, complete answer HTML, category names and ordering. `inc/vietride/info-hub.json` contains the original section title, headline and category order. Both the homepage and `/guides/` render from these same files. Each guide uses its existing slug and original question as its H1. Search titles describe the topic, and meta descriptions use excerpts or summaries of the source answer.
+`inc/vietride/guides.json` contains the published questions, complete answer HTML, category names and ordering, including updated insurance, rental documents and the full bilingual rental agreement. `inc/vietride/info-hub.json` contains the original section title, headline and category order. Both the homepage and `/guides/` render from these same files. Each guide uses its existing slug and current question as its H1. Search titles describe the topic, and meta descriptions use excerpts or summaries of the source answer.
 
-`docs/reference/info-hub-2026-11-19.html` preserves the original Info Hub section for comparisons; the adjacent JSON file records its source URL and SHA-256. The source licence, speed-limit and rental-agreement answers have been restored. The added accident/emergency and privacy/enquiries topics have been removed. The footer now links to a privacy policy only if an actual WordPress privacy policy page exists.
+`docs/reference/info-hub-2026-11-19.html` preserves the original Info Hub section for comparisons; the adjacent JSON file records its source URL and SHA-256. The source licence and speed-limit answers have been restored. The added accident/emergency and privacy/enquiries topics have been removed. The footer now links to a privacy policy only if an actual WordPress privacy policy page exists.
 
 Do not paraphrase, shorten or add business, rental, legal or safety claims to this content during UI/SEO work. Future copy changes must come from supplied/verified VietRide content or an explicit user instruction. Formatting, accessibility and layout changes must preserve the source text and answer links.
 
@@ -35,6 +35,6 @@ python3 scripts/sync-info-hub.py /tmp/vietride-current-source.html
 python3 scripts/audit-info-hub.py http://tuantran.local --source /tmp/vietride-current-source.html
 ```
 
-The first check compares the stored questions, full answer HTML, links, groups and ordering. The second compares the rendered homepage, Info Hub index and all 19 detail pages with the original text and links. It also verifies that the two added topics are absent from routing and the sitemap.
+The first check compares the stored questions, full answer HTML, links, groups and ordering. For the November 19 capture, both checks use the current copy for insurance, rental documents and the rental agreement. The second check compares the rendered homepage, Info Hub index and all 19 detail pages with the expected copy and links. It also verifies that the two added topics are absent from routing and the sitemap.
 
 Do not run `--write` against the redesigned site after production deployment without reviewing the extraction: the extraction intentionally expects the original Info Hub modal structure.

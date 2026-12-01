@@ -64,9 +64,8 @@ function vr_pages() {
 		$seo = vr_guide_meta( $slug, $guide );
 		$pages['guides/'.$slug] = array_merge( array( 'kind'=>'guide', 'item'=>$guide ), $seo );
 	}
-	$route_titles = array( 'saigon-and-around' => 'Saigon Motorbike Route & Map', 'vietnam-road-trips' => 'Southern Vietnam Motorbike Road Trips' );
 	foreach ( vr_data( 'routes' ) as $slug => $route ) {
-		$pages['routes/'.$slug] = array( 'kind'=>'route', 'item'=>$route, 'title'=>$route_titles[$slug] ?? $route['title'], 'description'=>$route['intro'] );
+		$pages['routes/'.$slug] = array( 'kind'=>'route', 'item'=>$route, 'title'=>$route['title'], 'description'=>$route['intro'] );
 	}
 	return $pages;
 }
@@ -99,10 +98,19 @@ require_once __DIR__ . '/performance.php';
 function vr_bike_fuel( $bike ) {
 	return $bike['fuel'] ?? ( strcasecmp( $bike['engine'], 'Electric' ) === 0 ? 'electric' : 'petrol' );
 }
+function vr_fleet_filters() {
+	return array( '50cc' => '50cc', 'electric' => 'Electric', 'scooter' => 'Scooters', 'premium' => 'Premium', 'semi-automatic' => 'Semi-Automatic' );
+}
+function vr_fleet_premium_slugs() {
+	return array( 'honda-sh', 'piaggio-vespa-lx125', 'piaggio-liberty' );
+}
 function vr_bike_tags( $bike ) {
-	$tags = array( sanitize_title( $bike['type'] ), vr_bike_fuel( $bike ) );
+	if ( isset( $bike['fleet_filters'] ) ) { return $bike['fleet_filters']; }
+	$fuel = vr_bike_fuel( $bike );
+	$tags = array( sanitize_title( $bike['type'] ), $fuel );
+	if ( $fuel === 'petrol' && preg_match( '/^50\s*cc$/i', trim( $bike['engine'] ) ) ) { $tags[] = '50cc'; }
 	if ( $bike['type'] === 'Automatic' ) { $tags[]='scooter'; }
-	if ( in_array( $bike['slug'], array('honda-sh','piaggio-vespa-lx125','piaggio-liberty'), true ) ) { $tags[]='premium'; }
+	if ( in_array( $bike['slug'], vr_fleet_premium_slugs(), true ) ) { $tags[]='premium'; }
 	return $tags;
 }
 function vr_related_bikes( $bike ) {

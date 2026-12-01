@@ -8,6 +8,8 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = ROOT / 'docs' / 'reference' / 'info-hub-2026-11-19.html'
+UPDATED_GUIDES = ('rental-insurance', 'rental-agreement', 'rental-requirements')
 GROUPS = [
     ('Riding by the Rules', 'v-pills-service', ['motorcycle-licence-vietnam', 'drink-driving-vietnam', 'motorcycle-speed-limits-vietnam', 'helmet-requirements-vietnam']),
     ('Scooter Essentials', 'v-pills-rates', ['fuel-guide-vietnam', 'flat-tyre', 'motorcycle-parking-saigon', 'riding-lessons', 'luggage-on-a-scooter', 'breakdown-support']),
@@ -39,12 +41,20 @@ def extract(source):
     info = {'title': plain(title[1]), 'headline': plain(headline[1]), 'groups': [g[0] for g in GROUPS]}
     return source, info, guides
 
+def apply_current_copy(source, guides, current):
+    if source.resolve() == SNAPSHOT.resolve():
+        for slug in UPDATED_GUIDES:
+            for field in ('title', 'body'):
+                guides[slug][field] = current[slug][field]
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('source', type=Path)
     ap.add_argument('--write', action='store_true', help='Replace data with the captured source content')
     args = ap.parse_args()
     fragment, info, guides = extract(args.source.read_text())
+    guides_path = ROOT / 'inc' / 'vietride' / 'guides.json'
+    apply_current_copy(args.source, guides, json.loads(guides_path.read_text()))
     for name, data in [('info-hub', info), ('guides', guides)]:
         path = ROOT / 'inc' / 'vietride' / (name + '.json')
         if args.write:
@@ -53,10 +63,10 @@ def main():
             actual = json.loads(path.read_text())
             assert list(actual) == list(data) and actual == data, f'{name}: source mismatch'
     if args.write:
-        snapshot = ROOT / 'docs' / 'reference' / 'info-hub-2026-11-19.html'
+        snapshot = SNAPSHOT
         snapshot.write_text(fragment + '\n')
         manifest = {'source_url': 'https://vietride.vn/', 'captured_on': '2026-11-19', 'snapshot': snapshot.name, 'sha256': hashlib.sha256(snapshot.read_bytes()).hexdigest(), 'questions': len(guides), 'group_counts': {group: sum(1 for v in guides.values() if v['group'] == group) for group in info['groups']}}
         (snapshot.parent / 'info-hub-2026-11-19.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-    print(f'PASS {len(guides)} questions: exact source titles, answer HTML, links, categories and ordering')
+    print(f'PASS {len(guides)} questions: expected titles, answer HTML, links, categories and ordering')
 
 if __name__ == '__main__': main()

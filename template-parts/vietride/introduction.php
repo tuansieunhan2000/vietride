@@ -7,7 +7,7 @@
         <div class="header__content">
           <h1><?php echo esc_html( vr_meta()['title'] ); ?></h1>
           <p>
-           Rent from our family-run shop in An Khanh for a trip around Saigon or your daily commute.
+           Whether you’re exploring Saigon for a few days or settling in for the long haul, we’d love to get you on the road. Our well-maintained scooters offer genuine value for money, giving you a reliable, comfortable ride without the guesswork. Drop by our An Khanh (Thao Dien) shop anytime for friendly, attentive service that makes renting feel effortless.
           </p>
         </div>
       </div>
@@ -23,42 +23,42 @@
       <div class="service__content">
         <p class="section__subheader">Why VietRide?</p>
         <h2 class="section__header">
-          Discover Scooter Rentals Designed for Your Journey
+          Quality scooters, fair prices, zero hassle.
         </h2>
         <ul class="service__list">
           <li>
             <span><i class="ri-money-dollar-circle-fill" aria-hidden="true"></i></span>
             <div>
-              <h3>Deals for every budget</h3>
+              <h3>Great Value, No Surprises</h3>
               <p>
-               Competitive pricing for a scooter and motorbike when you need it the most.
+               Fair, transparent pricing on quality scooters—whether you’re here for a few days or a few months.
               </p>
             </div>
           </li>
           <li>
             <span><i class="ri-checkbox-circle-fill" aria-hidden="true"></i></span>
             <div>
-              <h3>Seamless and Hassle-Free Process</h3>
+              <h3>Hassle-Free Renting</h3>
               <p>
-               A hassle-free rental process that works for non-residents and residents alike.
+               A quick, straightforward process designed to get both visitors and local residents on the road fast.
               </p>
             </div>
           </li>
           <li>
             <span><i class="ri-shield-check-fill" aria-hidden="true"></i></span>
             <div>
-              <h3>Reliable Performance You Can Trust</h3>
+              <h3>Bikes You Can Count On</h3>
               <p>
-                Excellent reliability. We pride ourselves on keeping our scooters looking good and operating at peak performance.
+                Regularly serviced and kept in top shape, so your scooter looks sharp and runs smoothly every day.
               </p>
             </div>
           </li>
           <li>
             <span><i class="ri-road-map-fill" aria-hidden="true"></i></span>
             <div>
-              <h3>Diverse Models for Your Unique Journey</h3>
+              <h3>The Right Fit</h3>
               <p>
-                Variety of models to choose from that will work with your size, travel itinerary, and lifestyle
+                A well-chosen mix of 50cc and 110–125cc models to suit your comfort level, licence, and plans around town.
               </p>
             </div>
           </li>

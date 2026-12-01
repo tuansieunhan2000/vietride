@@ -4,6 +4,7 @@
   "description": "WordPress Theme framework",
   "main": "index.js",
   "scripts": {
+    "dev": "node scripts/dev-vietride.mjs",
     "bs": "browser-sync start --config src/build/browser-sync.config.js",
     "css": "npm-run-all css-compile css-postcss css-minify",
     "css-compile": "sass --style expanded --source-map --embed-sources --no-error-css --quiet src/sass/theme.scss:css/theme.css src/sass/custom-editor-style.scss:css/custom-editor-style.css",

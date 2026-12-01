@@ -1,12 +1,54 @@
 {
   "saigon-and-around": {
-    "title": "Saigon & Around", "category": "City rides", "photo": "saigon-streets.jpg", "alt": "A view of Ho Chi Minh City", "intro": "A city ride is best taken one neighbourhood at a time. Start in An Khanh and use our Saigon tour map to connect your stops.",
-    "sections": {"Plan a city loop": "Open the Saigon map before leaving the shop and choose two or three stops close together. Leave time between them for finding a guarded parking area and exploring on foot.", "Stop for lunch": "Park once and walk to lunch. Try cơm tấm, broken rice with a grilled topping, or a bowl of bò kho, a slow-cooked beef stew. Keep the parking ticket until you collect your bike.", "Before heading back": "Save your return route and the shop address offline. If the weather turns, pause somewhere sheltered and give yourself more time for the return ride."},
-    "maps": ["saigon-tour-map.webp","saigon-tour-stops.webp"], "pdf": "https://drive.google.com/file/d/1TPQWbJpKMFWOx1swpd51vc9W0XHTnDCu/view?usp=sharing", "bike":"honda-vision", "source":"https://vietnam.travel/things-to-do/enjoy-great-outdoors-ho-chi-minh-city/"
+    "title": "Our Self-Guided Saigon Scooter Tour",
+    "category": "City rides",
+    "photo": "saigon-streets.jpg",
+    "alt": "A view of Ho Chi Minh City",
+    "intro": "Street food, city icons, and riverside breezes: Saigon’s best bits, self-guided.",
+    "sections": {
+      "3 Highlights of the VietRide Self-Guided Tour": {
+        "Two Easy Days of Icons & Local Life": "The 17-stop route splits naturally into two relaxed days. Day 1 covers Saigon’s essential landmarks—like the War Remnants Museum, Independence Palace, Notre Dame Cathedral, and Ben Thanh Market—while Day 2 shifts to riverside views, Nguyen Hue Pedestrian Street, and Landmark 81.",
+        "Fuelled by Saigon’s Best Street Food": "Start your morning like a local with a bowl of phở at Phở Bình and cà phê bệt at Turtle Lake, then snack your way through Bún Thịt Nướng, Bánh Mì Huỳnh Hoa, and Sugar Daddy Gelato before winding down at Bui Vien Street or Frolic Bar.",
+        "Built for Exploring at Your Own Pace": "Designed specifically for scooter riders, the route makes it easy to zip between Districts 1, 3, 4, and Binh Thanh—and even park up for a breezy river trip on the Saigon Waterbus."
+      },
+      "3 Tips Before You Roll Out": {
+        "Time the Saigon Waterbus for Sunset": "Park near Bach Dang Pier and hop on the 22-minute boat to Binh An (15,000 VND each way) for some of the best skyline views of Landmark 81. Aim for a late-afternoon sailing around 4:30 PM–5:10 PM and buy your return ticket at the same time, as evening boats fill up quickly.",
+        "Start Early to Beat the Midday Heat": "Hit Phở Bình and Turtle Lake in the cooler morning hours, then save air-conditioned indoor stops like the War Remnants Museum, Independence Palace, and the Museum of Fine Arts for the hottest part of the afternoon.",
+        "Use Official Parking & Note the Cathedral’s Status": "Always leave your scooter at manned giữ xe parking lots around District 1 and keep your paper ticket safe. Also note that Notre Dame Cathedral is undergoing restoration through 2027—you can’t go inside for sightseeing, though the square and the Central Post Office right next door are still well worth the stop."
+      }
+    },
+    "maps": [
+      "saigon-tour-map.webp",
+      "saigon-tour-stops.webp"
+    ],
+    "pdf": "https://drive.google.com/file/d/1TPQWbJpKMFWOx1swpd51vc9W0XHTnDCu/view?usp=sharing",
+    "bike": "honda-vision",
+    "source": "https://vietnam.travel/things-to-do/enjoy-great-outdoors-ho-chi-minh-city/",
+    "pdf_label": "VietRide Saigon Tour map.pdf"
   },
   "vietnam-road-trips": {
-    "title":"Vietnam Road Trips", "category":"Southern Vietnam", "photo":"mekong-delta.jpg", "alt":"Waterways and greenery in the Mekong Delta", "intro":"Follow the waterways beyond Saigon. Use VietRide’s Vietnam map to sketch a longer journey, with time for small towns and stops on foot.",
-    "sections":{"Pick a destination": "For a Delta trip, look at Mỹ Tho and Bến Tre. Coconut groves, river crossings and market towns give the ride a different pace from the city. Choose an overnight stop before planning the return.", "Plan each leg": "Use the map for orientation, then check the day’s road conditions and motorcycle access with the team. Pick fuel and rest stops in advance, and leave room for rain and ferry waits.", "Pack for the return": "Keep documents and your phone dry. Confirm luggage space and any rack or top box at collection. Save VietRide’s contact details so you can reach the team away from the city."},
-    "maps":["vietnam-road-map.webp"], "pdf":"https://drive.google.com/file/d/1PezxiVbb1M-hgUZnCoRWMVXpIO7v9lzy/view?usp=sharing", "bike":"honda-future", "source":"https://vietnam.travel/things-to-do/4-memorable-days-mekong-delta/"
+    "title": "Beyond Saigon: Vietnam’s Must-Visit Places",
+    "category": "Vietnam",
+    "photo": "mekong-delta.jpg",
+    "alt": "Waterways and greenery in the Mekong Delta",
+    "intro": "Ready to see more of Vietnam? Our nationwide map highlights the country’s best mountain passes, national parks, waterfalls, and hidden gems—from the northern border at Lũng Cú all the way down to Đất Mũi Cape.",
+    "sections": {
+      "3 Highlights of the Vietnam Map": {
+        "North to South, Beyond the Usual Stops": "Covers the full length of the country, pairing iconic spots like Ninh Bình, Fansipan, and Phong Nha–Kẻ Bàng with lesser-known treasures like Pù Luông Nature Preserve, Măng Đen Town, and Đất Mũi Cape.",
+        "Scenic Riding": "Pinpoints some of Vietnam’s most rewarding stretches of road, including the Khau Cốc Chà, Khánh Lê, and Khánh Sơn Mountain Passes, alongside dramatic waterfalls like Bản Giốc and Bảo Đại.",
+        "Culture, History & Coastlines": "Balances wild nature—like Yok Don and Bái Tử Long National Parks—with rich local stops including Bắc Hà Market, Vịnh Mốc Tunnels, Po Rome Temple, and the Cái Răng Floating Market."
+      },
+      "3 Tips Before You Plan Your Route": {
+        "Easy Escapes Start Right Outside Saigon": "You don’t need a month-long road trip to use this map—spots like Bà Đen Mountain, Monkey Island, and the Mekong Delta’s pagodas and floating markets make great day trips or weekend rides from Ho Chi Minh City.",
+        "Pick the Right Bike & Licence for the Distance": "While a 50cc is ideal for cruising around town, longer highway stretches and mountain passes call for a 110–125cc scooter—just make sure you have a valid Vietnamese motorcycle licence or your home licence plus a 1968 IDP.",
+        "Check Regional Weather Before You Go": "Vietnam’s seasons vary widely between the north, central coast, and south, so check local forecasts before heading into the highlands or coastal passes."
+      }
+    },
+    "maps": [
+      "vietnam-road-map.webp"
+    ],
+    "pdf": "https://drive.google.com/file/d/1PezxiVbb1M-hgUZnCoRWMVXpIO7v9lzy/view?usp=sharing",
+    "bike": "honda-future",
+    "source": "https://vietnam.travel/things-to-do/4-memorable-days-mekong-delta/"
   }
 }

@@ -467,6 +467,10 @@ body:not(.home):not(.page-template-template-home) .wrapper:first-of-type { margi
 .vr-guide-prose .vr-guide-bullets li { padding-left: .2rem; }
 .vr-guide-prose .vr-guide-note { border-left: 2px solid var(--vr-action); padding: .15rem 0 .15rem 1rem; }
 .vr-guide-prose > :last-child { margin-bottom: 0; }
+.vr-rental-agreement h2,.vr-rental-agreement h3 { color: var(--vr-ink); line-height: 1.4; }
+.vr-rental-agreement h2 { max-width: none; margin: 0 0 1.15rem; font-size: 1.25rem; }
+.vr-rental-agreement h3 { margin: 0 0 .65rem; font-size: 1.02rem; }
+.vr-agreement-clause + .vr-agreement-clause { border-top: 1px solid var(--vr-border); padding-top: 1.15rem; }
 .vr-guide-permalink { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: .35rem 1.25rem .7rem; font-size: .82rem; font-weight: 650; text-decoration: none; }
 .vr-guide-permalink i { font-size: 1rem; }
 .vr-guide-article { margin-inline: auto; padding-top: .5rem; }

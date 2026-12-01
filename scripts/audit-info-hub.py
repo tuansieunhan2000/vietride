@@ -49,10 +49,11 @@ def fetch(url):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('base')
-    ap.add_argument('--source', type=Path, default=ROOT/'docs/reference/info-hub-2026-11-19.html')
+    ap.add_argument('--source', type=Path, default=sync.SNAPSHOT)
     args = ap.parse_args(); base = args.base.rstrip('/')
     _, info, expected = sync.extract(args.source.read_text())
     actual = json.loads((ROOT/'inc/vietride/guides.json').read_text())
+    sync.apply_current_copy(args.source, expected, actual)
     assert list(actual) == list(expected) and actual == expected, 'Guide data differs from source'
     def check_question(node, guide, label):
         source = Document(guide['body']).root
@@ -89,8 +90,8 @@ def main():
         try: fetch(base+'/guides/'+removed+'/')
         except HTTPError as e: assert e.code == 404
         else: raise AssertionError('Invented guide still published: '+removed)
-    print('PASS original 3 groups, heading, 19 questions, full answers and source links match on homepage and /guides/')
-    print('PASS all 19 detail pages preserve original titles, groups, answers and links')
+    print('PASS 3 groups, heading, 19 questions, full answers and links match on homepage and /guides/')
+    print('PASS all 19 detail pages match expected titles, groups, answers and links')
     print('PASS 2 added topics removed from routes and sitemap')
 
 if __name__ == '__main__': main()

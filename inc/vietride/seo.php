@@ -26,7 +26,7 @@ function vr_guide_meta( $slug, $guide ) {
 	);
 	$descriptions = array(
 		'long-term-rates' => 'See how VietRide calculates weekly and monthly motorbike rental rates in Ho Chi Minh City and why your rate depends on the bike and how you plan to ride.',
-		'rental-agreement' => 'Read the VietRide motorbike rental agreement before pickup in Ho Chi Minh City. Open the PDF to review the rental terms.',
+		'rental-agreement' => 'Read VietRide’s motorbike rental agreement in English and Vietnamese, including terms for using the bike, deposits, repairs and returns.',
 		'rental-requirements' => 'Check which documents and contact details VietRide asks for before you rent a scooter or motorbike in Ho Chi Minh City.',
 	);
 	$body = preg_replace( '~<br\b[^>]*>|</(?:p|li|h[1-6]|td|th|div)>~i', ' ', $guide['body'] );

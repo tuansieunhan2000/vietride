@@ -9,7 +9,7 @@ usort($bikes, static function($a,$b) use($featured) {
 ?>
 <div data-fleet class="<?php echo vr_route() ? '' : 'vr-preview'; ?>">
 <div class="vr-filterbar"><div class="vr-filters" role="group" aria-label="Filter motorbikes" hidden>
-<?php foreach(array('All','Scooter','Premium','Automatic','Semi-Automatic','Electric') as $filter): ?><button type="button" data-filter="<?php echo esc_attr(sanitize_title($filter)); ?>" aria-pressed="<?php echo $filter==='All'?'true':'false'; ?>"><?php echo esc_html($filter); ?></button><?php endforeach; ?></div>
+<?php foreach(array('all'=>'All') + vr_fleet_filters() as $filter=>$label): ?><button type="button" data-filter="<?php echo esc_attr($filter); ?>" aria-pressed="<?php echo $filter==='all'?'true':'false'; ?>"><?php echo esc_html($label); ?></button><?php endforeach; ?></div>
 <output aria-live="polite"><?php echo vr_route() ? '' : 'Showing '.min(3, count($bikes)).' of '; echo count($bikes); ?> bikes</output></div>
 <div class="vr-bikes"><?php foreach($bikes as $i=>$bike): $name=$bike['brand'].' '.$bike['name']; $url=vr_url('motorbikes/'.$bike['slug'].'/'); ?>
 <article class="vr-bike" data-tags="<?php echo esc_attr(implode(' ',vr_bike_tags($bike))); ?>" <?php if(!vr_route() && $i>2) echo 'hidden'; ?>>
