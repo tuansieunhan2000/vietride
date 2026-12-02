@@ -193,24 +193,51 @@ function vr_fb_patch_bike( $url, $fields, $create = false ) {
 		}
 		return $result;
 	}
-	delete_transient( vr_fb_key( 'bikes' ) );
 	update_option( vr_fb_key( 'active' ), true, false );
+	$snapshot = get_option( vr_fb_key( 'snapshot' ), false );
+	$bike = vr_fb_decode_bike( $result );
+	if ( is_array( $snapshot ) && ! is_wp_error( $bike ) ) {
+		$by_slug = array_column( $snapshot, null, 'slug' );
+		$by_slug[$bike['slug']] = $bike;
+		vr_fb_cache_bikes( array_values( $by_slug ) );
+	} else {
+		delete_transient( vr_fb_key( 'bikes' ) );
+		vr_fb_schedule_refresh();
+	}
 	return $result;
 }
+function vr_fb_cache_bikes( $bikes ) {
+	update_option( vr_fb_key( 'snapshot' ), $bikes, false );
+	set_transient( vr_fb_key( 'bikes' ), $bikes, 5 * MINUTE_IN_SECONDS );
+}
+function vr_fb_schedule_refresh() {
+	if ( ! wp_next_scheduled( 'vr_fb_refresh_inventory' ) ) {
+		wp_schedule_single_event( time(), 'vr_fb_refresh_inventory' );
+	}
+}
+add_action( 'vr_fb_refresh_inventory', function () {
+	if ( ! vr_fb_ready() || ! get_option( vr_fb_key( 'active' ) ) ) { return; }
+	if ( get_transient( vr_fb_key( 'bikes' ) ) !== false ) { return; }
+	$snapshot_key = vr_fb_key( 'snapshot' );
+	$before = get_option( $snapshot_key, false );
+	$bikes = vr_fb_list();
+	// An admin may have updated the snapshot while Firestore was being queried.
+	wp_cache_delete( $snapshot_key, 'options' );
+	if ( $before !== get_option( $snapshot_key, false ) ) { return; }
+	if ( ! is_wp_error( $bikes ) ) {
+		vr_fb_cache_bikes( $bikes );
+	} elseif ( is_array( $before ) ) {
+		set_transient( vr_fb_key( 'bikes' ), $before, MINUTE_IN_SECONDS );
+	}
+} );
 function vr_firebase_bikes( $fallback ) {
 	static $resolved;
 	if ( isset( $resolved ) ) { return $resolved; }
 	if ( ! vr_fb_ready() || ! get_option( vr_fb_key( 'active' ) ) ) { return $fallback; }
 	$cached = get_transient( vr_fb_key( 'bikes' ) );
 	if ( $cached === false ) {
-		$cached = vr_fb_list();
-		if ( is_wp_error( $cached ) ) {
-			$cached = get_option( vr_fb_key( 'snapshot' ), $fallback );
-			set_transient( vr_fb_key( 'bikes' ), $cached, 60 );
-		} else {
-			update_option( vr_fb_key( 'snapshot' ), $cached, false );
-			set_transient( vr_fb_key( 'bikes' ), $cached, 300 );
-		}
+		$cached = get_option( vr_fb_key( 'snapshot' ), $fallback );
+		vr_fb_schedule_refresh();
 	}
 	$resolved = array_values( array_filter( $cached, static function ( $bike ) { return $bike['published'] ?? true; } ) );
 	return $resolved;

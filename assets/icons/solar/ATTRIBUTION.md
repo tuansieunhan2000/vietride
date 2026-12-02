@@ -1,0 +1,1 @@
+Selected Solar icons by [480 Design](https://www.figma.com/community/file/1166831539721848736), distributed through [Iconify Solar 1.2.18](https://iconify.design/docs/icons/icon-data.html) and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original SVG shapes are embedded as monochrome CSS masks in css/vietride-solar.css.

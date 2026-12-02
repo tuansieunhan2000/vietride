@@ -188,6 +188,16 @@ function vr_seo_graph( $meta ) {
 	if ( in_array( $kind, array( 'home', 'route', 'bike' ), true ) ) {
 		$page['primaryImageOfPage'] = array( '@type' => 'ImageObject', 'url' => $image['url'], 'caption' => $image['alt'] );
 	}
+	if ( $kind === 'home' ) {
+		$service_id = $home . '#motorbike-rental';
+		$graph[] = array(
+			'@type' => 'Service', '@id' => $service_id, 'name' => $meta['title'],
+			'serviceType' => 'Scooter and motorbike rental', 'url' => home_url( '/motorbikes/' ),
+			'provider' => array( '@id' => $business_id ),
+			'areaServed' => array( '@type' => 'City', 'name' => 'Ho Chi Minh City' ),
+		);
+		$page['mainEntity'] = array( '@id' => $service_id );
+	}
 	if ( vr_route() ) {
 		$items = array();
 		foreach ( vr_breadcrumbs( $meta ) as $index => $crumb ) { $items[] = array( '@type' => 'ListItem', 'position' => $index + 1, 'name' => $crumb['name'], 'item' => $crumb['url'] ); }

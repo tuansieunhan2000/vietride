@@ -27,7 +27,7 @@ def specifications():
         record['quality'] = max(record['quality'], quality)
         record['lossless'] = record['lossless'] or lossless
     for source, widths in {
-        'img/Vietride1.webp': [480, 768, 960, 1440],
+        'img/Vietride1.webp': [480, 640, 768, 960, 1440],
         'img/Vietride2.webp': [480, 768],
         'img/logo_red_square.webp': [80, 160],
         'img/vietride-story.webp': [480, 960],
@@ -39,6 +39,10 @@ def specifications():
     }.items():
         add(source, widths, quality=88 if 'map' in source or 'stops' in source else (78 if source.endswith('.jpg') else 80),
             lossless='logo_' in source)
+    for file in sorted((ROOT / 'img/hero').glob('*.webp')):
+        add(file.relative_to(ROOT).as_posix(), [240, 320, 400, 480, 640], quality=76)
+    for file in sorted((ROOT / 'img/fleet').glob('featured-*.webp')):
+        add(file.relative_to(ROOT).as_posix(), [240, 320, 480, 640, 960], quality=78)
     bikes = json.loads((ROOT / 'inc/vietride/bikes.json').read_text())
     for bike in bikes:
         for source in bike['images']:
@@ -50,7 +54,7 @@ def specifications():
             aliases[cover] = original
             cover = original
         if cover.startswith('img/') and (ROOT / cover).is_file():
-            add(cover, [192, 480, 960])
+            add(cover, [192, 480, 768, 960])
     return specs, aliases
 
 
@@ -80,10 +84,12 @@ def build(check=False):
         native_width, native_height = im.size
         widths = sorted(set(min(w, native_width) for w in options['widths']))
         # For sources narrower than our largest derivative, include native resolution.
-        # This avoids upscaling (the second opening-section photo is only 768 px).
+        # This avoids upscaling small originals.
+        decorative_backdrop = source == 'img/saigon-streets.jpg'
+        avif_quality = 42 if decorative_backdrop else 75
         fingerprint = hashlib.sha256(path.read_bytes() + json.dumps({
             'quality': options['quality'], 'lossless': options['lossless'],
-            'method': 6, 'alpha_quality': 100, 'exact': False, 'avif_quality': 75, 'version': 3, 'pillow': pillow_version,
+            'method': 6, 'alpha_quality': 100, 'exact': False, 'avif_quality': avif_quality, 'version': 3, 'pillow': pillow_version,
         }, sort_keys=True).encode()).hexdigest()[:12]
         stem = re.sub(r'[^a-z0-9-]+', '-', path.stem.lower()).strip('-')
         entry = {'source': source, 'width': native_width, 'height': native_height, 'variants': []}
@@ -105,7 +111,7 @@ def build(check=False):
             size = target.stat().st_size
             total += size
             entry['variants'].append({'file': relative, 'width': width, 'height': height, 'bytes': size})
-        if source in ('img/Vietride1.webp', 'img/Vietride2.webp'):
+        if source in ('img/Vietride1.webp', 'img/Vietride2.webp', 'img/saigon-streets.jpg'):
             entry['avif_variants'] = []
             for width in widths:
                 height = max(1, round(native_height * width / native_width))
@@ -115,7 +121,9 @@ def build(check=False):
                     assert target.is_file(), f'Missing AVIF derivative: {relative}'
                 elif not target.is_file():
                     resized = im.resize((width, height), Image.Resampling.LANCZOS) if im.size != (width, height) else im.copy()
-                    resized.save(target, format='AVIF', quality=75, speed=6, max_threads=2, subsampling='4:4:4', icc_profile=b'')
+                    if decorative_backdrop:
+                        resized = ImageOps.grayscale(resized).convert('RGB')
+                    resized.save(target, format='AVIF', quality=avif_quality, speed=6, max_threads=2, subsampling='4:4:4', icc_profile=b'')
                 with Image.open(target) as derivative:
                     assert derivative.size == (width, height), f'Wrong AVIF dimensions: {relative}'
                 size = target.stat().st_size

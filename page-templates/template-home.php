@@ -6,7 +6,21 @@ defined('ABSPATH') || exit;
 get_header(); ?>
 <main id="content">
 <?php get_template_part('template-parts/vietride/introduction'); ?>
-<div class="vr-editorial">
+<div class="vr-editorial vr-home-sections">
+<section id="products" class="vr-band vr-home-fleet" aria-labelledby="vr-home-fleet-title">
+	<div class="vr-wrap">
+		<header class="vr-section-heading">
+			<div>
+				<p class="vr-kicker">Motorbikes</p>
+				<h2 id="vr-home-fleet-title">Find your ride.</h2>
+				<p class="vr-lead">From city scooters to premium bikes, choose the ride that fits your journey.</p>
+			</div>
+		</header>
+		<?php get_template_part('template-parts/vietride/fleet'); ?>
+		<?php vr_link('Explore the full rental fleet','motorbikes/'); ?>
+	</div>
+</section>
+<?php get_template_part('template-parts/vietride/why'); ?>
 <section id="how-it-work" class="vr-band"><div class="vr-wrap"><p class="vr-kicker">How It Works</p><h2>Four simple steps to getting on the road.</h2>
 <ol class="vr-steps">
 	<?php foreach ( array(
@@ -27,9 +41,7 @@ get_header(); ?>
 	</li>
 	<?php endforeach; ?>
 </ol></div></section>
-<section id="products" class="vr-wrap vr-section"><p class="vr-kicker">Motorbikes</p><h2>Find your ride.</h2><p class="vr-lead">From city scooters to premium bikes, choose the ride that fits your journey.</p>
-<?php get_template_part('template-parts/vietride/fleet'); vr_link('Explore the full rental fleet','motorbikes/'); ?></section>
-<section id="faq" class="vr-band"><div class="vr-wrap vr-split"><div><p class="vr-kicker"><?php echo esc_html(vr_data('info-hub')['title']); ?></p><h2><?php echo esc_html(vr_data('info-hub')['headline']); ?></h2><?php vr_link(vr_data('info-hub')['title'],'guides/'); ?></div><?php get_template_part('template-parts/vietride/guide-list'); ?></div></section>
+<section id="faq" class="vr-band vr-home-info"><div class="vr-wrap vr-split"><div><p class="vr-kicker"><?php echo esc_html(vr_data('info-hub')['title']); ?></p><h2><?php echo esc_html(vr_data('info-hub')['headline']); ?></h2></div><?php get_template_part('template-parts/vietride/guide-list'); ?></div></section>
 <section id="routes" class="vr-wrap vr-section"><p class="vr-kicker">Routes & field notes</p><h2>Go beyond the city.</h2><p class="vr-lead">Discover our favourite routes, maps and riding tips for exploring Southern Vietnam.</p>
 <?php get_template_part('template-parts/vietride/route-list'); ?></section>
 <section id="testimonials" class="vr-band vr-reviews" aria-labelledby="reviews-heading"><div class="vr-wrap">
@@ -55,7 +67,7 @@ get_header(); ?>
   </details><?php endif; ?>
 </div></section>
 <section id="about" class="vr-wrap vr-section vr-split">
-<?php echo vr_image_html('img/vietride-story.webp','VietRide in Vietnam',array('class'=>'vr-story-photo','width'=>640,'height'=>520,'loading'=>'lazy','sizes'=>'(min-width: 1200px) 536px, (min-width: 768px) 48vw, calc(100vw - 40px)')); ?>
+<?php echo vr_image_html('img/vietride-story.webp','VietRide in Vietnam',array('class'=>'vr-story-photo','width'=>640,'height'=>640,'loading'=>'lazy','sizes'=>'(min-width: 1200px) 536px, (min-width: 768px) 48vw, calc(100vw - 40px)')); ?>
 <div>
 	<p class="vr-kicker">About VietRide</p>
 	<h2>Founded by riders. Inspired by Vietnam.</h2>
@@ -63,7 +75,27 @@ get_header(); ?>
 	<p>Whether you need a nimble 50cc scooter for the daily commute or something with a bit more power for weekend escapes, we keep it simple: properly serviced bikes, honest advice, and local support whenever you need it.</p>
 </div>
 </section>
-<section id="safety" class="vr-wrap vr-safety"><h2>Support on the road.</h2><div><?php foreach(array('shield-check'=>array('What your rental covers','rental-insurance'),'tools'=>array('If your bike breaks down','breakdown-support'),'file-list-3'=>array('Review the rental agreement','rental-agreement')) as $icon=>$link): ?><a href="<?php echo vr_url('guides/'.$link[1].'/'); ?>"><?php vr_icon($icon); echo esc_html($link[0]); ?></a><?php endforeach; ?></div></section>
-<section class="vr-band" id="contact"><div class="vr-wrap vr-split"><div><p class="vr-kicker">An Khanh · Ho Chi Minh City</p><h2>Ready to ride?</h2><p class="vr-lead">Pick your bike and start exploring Ho Chi Minh City.</p><div class="vr-actions"><a class="vr-btn" href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">Rent a Bike <?php vr_icon('whatsapp'); ?></a><a class="vr-link" href="mailto:hello@vietride.vn" target="_blank" rel="noopener noreferrer">Contact VietRide <?php vr_icon('mail'); ?></a></div></div>
-<address id="location"><strong>Visit VietRide</strong><p>40 Nguyễn Bá Huân, An Khánh, Hồ Chí Minh 70000, Vietnam<br>Daily, 9:00 AM – 6:00 PM</p><a href="<?php echo esc_url( vr_map_url() ); ?>" target="_blank" rel="noopener noreferrer">Directions on Google Maps</a><p><a href="tel:+84333578594" target="_blank" rel="noopener noreferrer">+84 333 578 594</a> · <a href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://zalo.me/0333578594" target="_blank" rel="noopener noreferrer">Zalo</a></p></address></div></section>
+<section id="safety" class="vr-wrap vr-safety"><h2>Support on the road.</h2><div class="vr-support-links"><?php foreach(array('shield-check'=>array('What your rental covers','rental-insurance'),'tools'=>array('If your bike breaks down','breakdown-support'),'file-list-3'=>array('Review the rental agreement','rental-agreement')) as $icon=>$link): ?><a href="<?php echo vr_url('guides/'.$link[1].'/'); ?>"><?php vr_icon($icon); ?><span><?php echo esc_html($link[0]); ?></span><?php vr_icon('arrow-right'); ?></a><?php endforeach; ?></div></section>
+<section class="vr-band" id="contact" aria-labelledby="vr-contact-title">
+  <div class="vr-wrap vr-contact-layout">
+    <div class="vr-contact-intro">
+      <p class="vr-kicker">An Khanh · Ho Chi Minh City</p>
+      <h2 id="vr-contact-title">Ready to ride?</h2>
+      <p class="vr-lead">Pick your bike and start exploring Ho Chi Minh City.</p>
+      <div class="vr-actions">
+        <a class="vr-btn" href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">Rent a Bike <?php vr_icon('whatsapp'); ?></a>
+        <a class="vr-link" href="mailto:hello@vietride.vn">Contact VietRide <?php vr_icon('mail'); ?></a>
+      </div>
+    </div>
+    <address id="location">
+      <p class="vr-kicker">Visit VietRide</p>
+      <p><strong>40 Nguyễn Bá Huân,</strong> An Khánh, Hồ Chí Minh 70000, Vietnam</p>
+      <p>Daily, 9:00 AM – 6:00 PM</p>
+      <a class="vr-link" href="<?php echo esc_url(vr_map_url()); ?>" target="_blank" rel="noopener noreferrer">Directions on Google Maps <?php vr_icon('arrow-right-up'); ?></a>
+      <div class="vr-shop-details">
+        <p><a href="tel:+84333578594">+84 333 578 594</a> · <a href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://zalo.me/0333578594" target="_blank" rel="noopener noreferrer">Zalo</a></p>
+      </div>
+    </address>
+  </div>
+</section>
 </div></main><?php get_footer(); ?>

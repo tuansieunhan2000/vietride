@@ -44,7 +44,9 @@ function vr_format_guide_body( $body ) {
 	return implode( "\n", $output );
 }
 function vr_icon( $name ) {
-	echo '<i aria-hidden="true" class="ri-' . esc_attr( $name ) . '-fill"></i>';
+	// Official channel marks keep their existing glyphs. Interface icons use Solar.
+	$style = in_array( $name, array( 'whatsapp', 'zalo', 'instagram', 'facebook-circle' ), true ) ? '' : ' vr-solar';
+	echo '<i aria-hidden="true" class="ri-' . esc_attr( $name ) . '-fill' . $style . '"></i>';
 }
 function vr_pages() {
 	static $pages;

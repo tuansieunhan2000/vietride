@@ -4,7 +4,7 @@ Original images and references in the fleet data are preserved. `scripts/build-v
 
 The builder uses Pillow in a temporary virtualenv. It does not require image tooling on hosting. Images are resized proportionally with Lanczos filtering, never enlarged; embedded color profiles are converted to sRGB when present. Original source files are not overwritten. WebP alpha is encoded at quality100; no separate lossy transparency quantization is applied. AVIF uses quality75, 4:4:4 chroma and WebP fallback. JPEG travel photos use WebP quality78. Other WebP photos use quality80; detailed map previews use quality88.
 
-Fleet preview references resolve to the matching original photo1 when available. Gallery non-cover images receive small192px derivatives for thumbnails and retain the original for full-size viewing. Covers receive192/480/960px derivatives and a native-resolution original candidate for large/retina requests. First-section images also receive768 and1440px options where source resolution allows. The second opening photo is768px at native size and is not enlarged.
+Fleet preview references resolve to the matching original photo1 when available. Gallery non-cover images receive small192px derivatives for thumbnails and retain the original for full-size viewing. Covers receive192/480/960px derivatives and a native-resolution original candidate for large/retina requests. First-section images also receive768 and1440px options where source resolution allows. The second opening photo is served at widths up to 768px.
 
 ## PHP API
 

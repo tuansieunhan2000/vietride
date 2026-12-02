@@ -12,7 +12,7 @@ if($compact && !$has_rates): ?>
 <?php else: ?>
 <dl class="vr-rental-rates<?php echo $compact ? ' vr-rates-compact' : ''; ?>">
 <?php foreach($periods as $field=>$period): $value=$bike[$field] ?? ''; ?>
-	<div><dt><?php echo esc_html($period); ?></dt><dd><?php if($value === ''): echo 'Contact for rates'; else: ?><span><?php echo esc_html(number_format_i18n((float)$value, 0)); ?></span> <small>VND</small><?php endif; ?></dd></div>
+	<div><dt><?php echo esc_html($period); ?></dt><dd><?php if($value === ''): echo 'Contact for rates'; else: ?><span><?php echo esc_html(number_format((float)$value, 0, ',', '.')); ?></span> <small>VND</small><?php endif; ?></dd></div>
 <?php endforeach; ?>
 </dl>
 <?php if(!$has_rates && !empty($bike['price'])): ?><p><?php echo esc_html($bike['price']); ?></p><?php endif; ?>

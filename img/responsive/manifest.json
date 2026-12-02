@@ -3,91 +3,103 @@
   "images": {
     "img/Vietride1.webp": {
       "source": "img/Vietride1.webp",
-      "width": 3231,
-      "height": 2282,
+      "width": 1493,
+      "height": 1054,
       "variants": [
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-480.webp",
+          "file": "img/responsive/vietride1-4c044e18285f-480.webp",
           "width": 480,
           "height": 339,
-          "bytes": 31500
+          "bytes": 37774
         },
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-768.webp",
+          "file": "img/responsive/vietride1-4c044e18285f-640.webp",
+          "width": 640,
+          "height": 452,
+          "bytes": 56474
+        },
+        {
+          "file": "img/responsive/vietride1-4c044e18285f-768.webp",
           "width": 768,
           "height": 542,
-          "bytes": 54818
+          "bytes": 73286
         },
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-960.webp",
+          "file": "img/responsive/vietride1-4c044e18285f-960.webp",
           "width": 960,
           "height": 678,
-          "bytes": 69168
+          "bytes": 102018
         },
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-1440.webp",
+          "file": "img/responsive/vietride1-4c044e18285f-1440.webp",
           "width": 1440,
           "height": 1017,
-          "bytes": 105546
+          "bytes": 183790
         }
       ],
       "avif_variants": [
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-480.avif",
+          "file": "img/responsive/vietride1-4c044e18285f-480.avif",
           "width": 480,
           "height": 339,
-          "bytes": 31591
+          "bytes": 34012
         },
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-768.avif",
+          "file": "img/responsive/vietride1-4c044e18285f-640.avif",
+          "width": 640,
+          "height": 452,
+          "bytes": 49457
+        },
+        {
+          "file": "img/responsive/vietride1-4c044e18285f-768.avif",
           "width": 768,
           "height": 542,
-          "bytes": 54592
+          "bytes": 61408
         },
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-960.avif",
+          "file": "img/responsive/vietride1-4c044e18285f-960.avif",
           "width": 960,
           "height": 678,
-          "bytes": 69653
+          "bytes": 81911
         },
         {
-          "file": "img/responsive/vietride1-5e74f3f379f0-1440.avif",
+          "file": "img/responsive/vietride1-4c044e18285f-1440.avif",
           "width": 1440,
           "height": 1017,
-          "bytes": 110354
+          "bytes": 137159
         }
       ]
     },
     "img/Vietride2.webp": {
       "source": "img/Vietride2.webp",
-      "width": 768,
-      "height": 768,
+      "width": 1177,
+      "height": 1203,
       "variants": [
         {
-          "file": "img/responsive/vietride2-355e969d2e1d-480.webp",
+          "file": "img/responsive/vietride2-601a3a9126ab-480.webp",
           "width": 480,
-          "height": 480,
-          "bytes": 58254
+          "height": 491,
+          "bytes": 35172
         },
         {
-          "file": "img/responsive/vietride2-355e969d2e1d-768.webp",
+          "file": "img/responsive/vietride2-601a3a9126ab-768.webp",
           "width": 768,
-          "height": 768,
-          "bytes": 108820
+          "height": 785,
+          "bytes": 70480
         }
       ],
       "avif_variants": [
         {
-          "file": "img/responsive/vietride2-355e969d2e1d-480.avif",
+          "file": "img/responsive/vietride2-601a3a9126ab-480.avif",
           "width": 480,
-          "height": 480,
-          "bytes": 38412
+          "height": 491,
+          "bytes": 46446
         },
         {
-          "file": "img/responsive/vietride2-355e969d2e1d-768.avif",
+          "file": "img/responsive/vietride2-601a3a9126ab-768.avif",
           "width": 768,
-          "height": 768,
-          "bytes": 55043
+          "height": 785,
+          "bytes": 93021
         }
       ]
     },
@@ -135,28 +147,54 @@
       "height": 633,
       "variants": [
         {
-          "file": "img/responsive/saigon-streets-d4c56cd24dc6-480.webp",
+          "file": "img/responsive/saigon-streets-fc9292ed5766-480.webp",
           "width": 480,
           "height": 304,
           "bytes": 17906
         },
         {
-          "file": "img/responsive/saigon-streets-d4c56cd24dc6-640.webp",
+          "file": "img/responsive/saigon-streets-fc9292ed5766-640.webp",
           "width": 640,
           "height": 405,
           "bytes": 26190
         },
         {
-          "file": "img/responsive/saigon-streets-d4c56cd24dc6-768.webp",
+          "file": "img/responsive/saigon-streets-fc9292ed5766-768.webp",
           "width": 768,
           "height": 486,
           "bytes": 32462
         },
         {
-          "file": "img/responsive/saigon-streets-d4c56cd24dc6-960.webp",
+          "file": "img/responsive/saigon-streets-fc9292ed5766-960.webp",
           "width": 960,
           "height": 608,
           "bytes": 42202
+        }
+      ],
+      "avif_variants": [
+        {
+          "file": "img/responsive/saigon-streets-fc9292ed5766-480.avif",
+          "width": 480,
+          "height": 304,
+          "bytes": 7674
+        },
+        {
+          "file": "img/responsive/saigon-streets-fc9292ed5766-640.avif",
+          "width": 640,
+          "height": 405,
+          "bytes": 10353
+        },
+        {
+          "file": "img/responsive/saigon-streets-fc9292ed5766-768.avif",
+          "width": 768,
+          "height": 486,
+          "bytes": 12792
+        },
+        {
+          "file": "img/responsive/saigon-streets-fc9292ed5766-960.avif",
+          "width": 960,
+          "height": 608,
+          "bytes": 16200
         }
       ]
     },
@@ -248,6 +286,302 @@
         }
       ]
     },
+    "img/hero/honda-air-blade.webp": {
+      "source": "img/hero/honda-air-blade.webp",
+      "width": 800,
+      "height": 896,
+      "variants": [
+        {
+          "file": "img/responsive/honda-air-blade-fd991ee0829a-240.webp",
+          "width": 240,
+          "height": 269,
+          "bytes": 17924
+        },
+        {
+          "file": "img/responsive/honda-air-blade-fd991ee0829a-320.webp",
+          "width": 320,
+          "height": 358,
+          "bytes": 26298
+        },
+        {
+          "file": "img/responsive/honda-air-blade-fd991ee0829a-400.webp",
+          "width": 400,
+          "height": 448,
+          "bytes": 36536
+        },
+        {
+          "file": "img/responsive/honda-air-blade-fd991ee0829a-480.webp",
+          "width": 480,
+          "height": 538,
+          "bytes": 47426
+        },
+        {
+          "file": "img/responsive/honda-air-blade-fd991ee0829a-640.webp",
+          "width": 640,
+          "height": 717,
+          "bytes": 73160
+        }
+      ]
+    },
+    "img/hero/honda-sh.webp": {
+      "source": "img/hero/honda-sh.webp",
+      "width": 800,
+      "height": 896,
+      "variants": [
+        {
+          "file": "img/responsive/honda-sh-7d3c4e154075-240.webp",
+          "width": 240,
+          "height": 269,
+          "bytes": 13888
+        },
+        {
+          "file": "img/responsive/honda-sh-7d3c4e154075-320.webp",
+          "width": 320,
+          "height": 358,
+          "bytes": 20358
+        },
+        {
+          "file": "img/responsive/honda-sh-7d3c4e154075-400.webp",
+          "width": 400,
+          "height": 448,
+          "bytes": 27620
+        },
+        {
+          "file": "img/responsive/honda-sh-7d3c4e154075-480.webp",
+          "width": 480,
+          "height": 538,
+          "bytes": 35992
+        },
+        {
+          "file": "img/responsive/honda-sh-7d3c4e154075-640.webp",
+          "width": 640,
+          "height": 717,
+          "bytes": 55496
+        }
+      ]
+    },
+    "img/hero/kymco-hermosa.webp": {
+      "source": "img/hero/kymco-hermosa.webp",
+      "width": 800,
+      "height": 896,
+      "variants": [
+        {
+          "file": "img/responsive/kymco-hermosa-1151b8d4a9cd-240.webp",
+          "width": 240,
+          "height": 269,
+          "bytes": 15454
+        },
+        {
+          "file": "img/responsive/kymco-hermosa-1151b8d4a9cd-320.webp",
+          "width": 320,
+          "height": 358,
+          "bytes": 22760
+        },
+        {
+          "file": "img/responsive/kymco-hermosa-1151b8d4a9cd-400.webp",
+          "width": 400,
+          "height": 448,
+          "bytes": 31366
+        },
+        {
+          "file": "img/responsive/kymco-hermosa-1151b8d4a9cd-480.webp",
+          "width": 480,
+          "height": 538,
+          "bytes": 40500
+        },
+        {
+          "file": "img/responsive/kymco-hermosa-1151b8d4a9cd-640.webp",
+          "width": 640,
+          "height": 717,
+          "bytes": 61732
+        }
+      ]
+    },
+    "img/hero/vespa-lx125.webp": {
+      "source": "img/hero/vespa-lx125.webp",
+      "width": 800,
+      "height": 896,
+      "variants": [
+        {
+          "file": "img/responsive/vespa-lx125-0a1b031c52f1-240.webp",
+          "width": 240,
+          "height": 269,
+          "bytes": 14990
+        },
+        {
+          "file": "img/responsive/vespa-lx125-0a1b031c52f1-320.webp",
+          "width": 320,
+          "height": 358,
+          "bytes": 21918
+        },
+        {
+          "file": "img/responsive/vespa-lx125-0a1b031c52f1-400.webp",
+          "width": 400,
+          "height": 448,
+          "bytes": 30346
+        },
+        {
+          "file": "img/responsive/vespa-lx125-0a1b031c52f1-480.webp",
+          "width": 480,
+          "height": 538,
+          "bytes": 39578
+        },
+        {
+          "file": "img/responsive/vespa-lx125-0a1b031c52f1-640.webp",
+          "width": 640,
+          "height": 717,
+          "bytes": 61092
+        }
+      ]
+    },
+    "img/hero/yadea-voltguard.webp": {
+      "source": "img/hero/yadea-voltguard.webp",
+      "width": 800,
+      "height": 896,
+      "variants": [
+        {
+          "file": "img/responsive/yadea-voltguard-5754bfe9fc66-240.webp",
+          "width": 240,
+          "height": 269,
+          "bytes": 16534
+        },
+        {
+          "file": "img/responsive/yadea-voltguard-5754bfe9fc66-320.webp",
+          "width": 320,
+          "height": 358,
+          "bytes": 23834
+        },
+        {
+          "file": "img/responsive/yadea-voltguard-5754bfe9fc66-400.webp",
+          "width": 400,
+          "height": 448,
+          "bytes": 32504
+        },
+        {
+          "file": "img/responsive/yadea-voltguard-5754bfe9fc66-480.webp",
+          "width": 480,
+          "height": 538,
+          "bytes": 42144
+        },
+        {
+          "file": "img/responsive/yadea-voltguard-5754bfe9fc66-640.webp",
+          "width": 640,
+          "height": 717,
+          "bytes": 63518
+        }
+      ]
+    },
+    "img/fleet/featured-honda-air-blade-g4.webp": {
+      "source": "img/fleet/featured-honda-air-blade-g4.webp",
+      "width": 960,
+      "height": 1280,
+      "variants": [
+        {
+          "file": "img/responsive/featured-honda-air-blade-g4-bb77a0053280-240.webp",
+          "width": 240,
+          "height": 320,
+          "bytes": 16008
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-g4-bb77a0053280-320.webp",
+          "width": 320,
+          "height": 427,
+          "bytes": 26248
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-g4-bb77a0053280-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 52022
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-g4-bb77a0053280-640.webp",
+          "width": 640,
+          "height": 853,
+          "bytes": 85700
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-g4-bb77a0053280-960.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 171584
+        }
+      ]
+    },
+    "img/fleet/featured-honda-air-blade.webp": {
+      "source": "img/fleet/featured-honda-air-blade.webp",
+      "width": 960,
+      "height": 1280,
+      "variants": [
+        {
+          "file": "img/responsive/featured-honda-air-blade-ea11ac9cc6a1-240.webp",
+          "width": 240,
+          "height": 320,
+          "bytes": 15704
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-ea11ac9cc6a1-320.webp",
+          "width": 320,
+          "height": 427,
+          "bytes": 26244
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-ea11ac9cc6a1-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 52470
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-ea11ac9cc6a1-640.webp",
+          "width": 640,
+          "height": 853,
+          "bytes": 86328
+        },
+        {
+          "file": "img/responsive/featured-honda-air-blade-ea11ac9cc6a1-960.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 170266
+        }
+      ]
+    },
+    "img/fleet/featured-kymco-hermosa.webp": {
+      "source": "img/fleet/featured-kymco-hermosa.webp",
+      "width": 960,
+      "height": 1280,
+      "variants": [
+        {
+          "file": "img/responsive/featured-kymco-hermosa-da0284c3a081-240.webp",
+          "width": 240,
+          "height": 320,
+          "bytes": 13786
+        },
+        {
+          "file": "img/responsive/featured-kymco-hermosa-da0284c3a081-320.webp",
+          "width": 320,
+          "height": 427,
+          "bytes": 22652
+        },
+        {
+          "file": "img/responsive/featured-kymco-hermosa-da0284c3a081-480.webp",
+          "width": 480,
+          "height": 640,
+          "bytes": 45016
+        },
+        {
+          "file": "img/responsive/featured-kymco-hermosa-da0284c3a081-640.webp",
+          "width": 640,
+          "height": 853,
+          "bytes": 73464
+        },
+        {
+          "file": "img/responsive/featured-kymco-hermosa-da0284c3a081-960.webp",
+          "width": 960,
+          "height": 1280,
+          "bytes": 146050
+        }
+      ]
+    },
     "img/fleet/kymco-candy-1.webp": {
       "source": "img/fleet/kymco-candy-1.webp",
       "width": 1654,
@@ -264,6 +598,12 @@
           "width": 480,
           "height": 480,
           "bytes": 51650
+        },
+        {
+          "file": "img/responsive/kymco-candy-1-3ce0756669f7-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 111682
         },
         {
           "file": "img/responsive/kymco-candy-1-3ce0756669f7-960.webp",
@@ -330,6 +670,12 @@
           "bytes": 67076
         },
         {
+          "file": "img/responsive/kymco-like-1-87e9d48b6e35-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 157610
+        },
+        {
           "file": "img/responsive/kymco-like-1-87e9d48b6e35-960.webp",
           "width": 960,
           "height": 960,
@@ -394,6 +740,12 @@
           "bytes": 15748
         },
         {
+          "file": "img/responsive/sym-elite-1-3ad90fed9a02-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 27772
+        },
+        {
           "file": "img/responsive/sym-elite-1-3ad90fed9a02-960.webp",
           "width": 960,
           "height": 960,
@@ -417,6 +769,12 @@
           "width": 480,
           "height": 480,
           "bytes": 64208
+        },
+        {
+          "file": "img/responsive/sym-angela-1-a4dc03c823b2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 154064
         },
         {
           "file": "img/responsive/sym-angela-1-a4dc03c823b2-960.webp",
@@ -457,6 +815,12 @@
           "bytes": 30218
         },
         {
+          "file": "img/responsive/yadea-voltguard-1-019aaf9f6abd-768.webp",
+          "width": 768,
+          "height": 528,
+          "bytes": 54794
+        },
+        {
           "file": "img/responsive/yadea-voltguard-1-019aaf9f6abd-800.webp",
           "width": 800,
           "height": 550,
@@ -480,6 +844,12 @@
           "width": 480,
           "height": 480,
           "bytes": 42022
+        },
+        {
+          "file": "img/responsive/honda-air-blade-1-ae0443e2d34a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 74160
         },
         {
           "file": "img/responsive/honda-air-blade-1-ae0443e2d34a-960.webp",
@@ -546,6 +916,12 @@
           "bytes": 64896
         },
         {
+          "file": "img/responsive/honda-vision-1-a4e8c6cd1086-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 142746
+        },
+        {
           "file": "img/responsive/honda-vision-1-a4e8c6cd1086-960.webp",
           "width": 960,
           "height": 960,
@@ -597,6 +973,12 @@
           "bytes": 14104
         },
         {
+          "file": "img/responsive/honda-lead-1-c082f2ff444c-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 25742
+        },
+        {
           "file": "img/responsive/honda-lead-1-c082f2ff444c-960.webp",
           "width": 960,
           "height": 960,
@@ -635,6 +1017,12 @@
           "bytes": 13280
         },
         {
+          "file": "img/responsive/honda-sh-1-79c6a2529eaf-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 23144
+        },
+        {
           "file": "img/responsive/honda-sh-1-79c6a2529eaf-960.webp",
           "width": 960,
           "height": 960,
@@ -658,6 +1046,12 @@
           "width": 480,
           "height": 480,
           "bytes": 71474
+        },
+        {
+          "file": "img/responsive/yamaha-nouvo-6-1-3373121e591a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 171170
         },
         {
           "file": "img/responsive/yamaha-nouvo-6-1-3373121e591a-960.webp",
@@ -724,6 +1118,12 @@
           "bytes": 40988
         },
         {
+          "file": "img/responsive/yamaha-nouvo-5-1-a710dc5b137a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 79156
+        },
+        {
           "file": "img/responsive/yamaha-nouvo-5-1-a710dc5b137a-960.webp",
           "width": 960,
           "height": 960,
@@ -760,6 +1160,12 @@
           "width": 480,
           "height": 480,
           "bytes": 64816
+        },
+        {
+          "file": "img/responsive/yamaha-freego-s-1-c7852de1d3f2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 139994
         },
         {
           "file": "img/responsive/yamaha-freego-s-1-c7852de1d3f2-960.webp",
@@ -826,6 +1232,12 @@
           "bytes": 56006
         },
         {
+          "file": "img/responsive/yamaha-janus-1-96d6fcc28560-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 97224
+        },
+        {
           "file": "img/responsive/yamaha-janus-1-96d6fcc28560-960.webp",
           "width": 960,
           "height": 960,
@@ -877,6 +1289,12 @@
           "bytes": 12054
         },
         {
+          "file": "img/responsive/yamaha-grande-1-caf640c8a0b1-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 21326
+        },
+        {
           "file": "img/responsive/yamaha-grande-1-caf640c8a0b1-960.webp",
           "width": 960,
           "height": 960,
@@ -915,6 +1333,12 @@
           "bytes": 23082
         },
         {
+          "file": "img/responsive/piaggio-liberty-1-fb727190d05a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 42200
+        },
+        {
           "file": "img/responsive/piaggio-liberty-1-fb727190d05a-960.webp",
           "width": 960,
           "height": 960,
@@ -940,6 +1364,12 @@
           "bytes": 14436
         },
         {
+          "file": "img/responsive/piaggio-vespa-lx125-1-4ecb989655e3-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 23566
+        },
+        {
           "file": "img/responsive/piaggio-vespa-lx125-1-4ecb989655e3-960.webp",
           "width": 960,
           "height": 960,
@@ -963,6 +1393,12 @@
           "width": 480,
           "height": 480,
           "bytes": 56594
+        },
+        {
+          "file": "img/responsive/honda-future-1-2d80ab343c9c-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 135934
         },
         {
           "file": "img/responsive/honda-future-1-2d80ab343c9c-960.webp",
@@ -1029,6 +1465,12 @@
           "bytes": 33688
         },
         {
+          "file": "img/responsive/honda-wave-alpha-1-3dea20ba123c-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 58172
+        },
+        {
           "file": "img/responsive/honda-wave-alpha-1-3dea20ba123c-960.webp",
           "width": 960,
           "height": 960,
@@ -1052,6 +1494,12 @@
           "width": 480,
           "height": 480,
           "bytes": 51650
+        },
+        {
+          "file": "img/responsive/kymco-candy-1-3ce0756669f7-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 111682
         },
         {
           "file": "img/responsive/kymco-candy-1-3ce0756669f7-960.webp",
@@ -1079,6 +1527,12 @@
           "bytes": 67076
         },
         {
+          "file": "img/responsive/kymco-like-1-87e9d48b6e35-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 157610
+        },
+        {
           "file": "img/responsive/kymco-like-1-87e9d48b6e35-960.webp",
           "width": 960,
           "height": 960,
@@ -1102,6 +1556,12 @@
           "width": 480,
           "height": 480,
           "bytes": 15748
+        },
+        {
+          "file": "img/responsive/sym-elite-1-3ad90fed9a02-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 27772
         },
         {
           "file": "img/responsive/sym-elite-1-3ad90fed9a02-960.webp",
@@ -1129,6 +1589,12 @@
           "bytes": 64208
         },
         {
+          "file": "img/responsive/sym-angela-1-a4dc03c823b2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 154064
+        },
+        {
           "file": "img/responsive/sym-angela-1-a4dc03c823b2-960.webp",
           "width": 960,
           "height": 960,
@@ -1152,6 +1618,12 @@
           "width": 480,
           "height": 330,
           "bytes": 30218
+        },
+        {
+          "file": "img/responsive/yadea-voltguard-1-019aaf9f6abd-768.webp",
+          "width": 768,
+          "height": 528,
+          "bytes": 54794
         },
         {
           "file": "img/responsive/yadea-voltguard-1-019aaf9f6abd-800.webp",
@@ -1179,6 +1651,12 @@
           "bytes": 42022
         },
         {
+          "file": "img/responsive/honda-air-blade-1-ae0443e2d34a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 74160
+        },
+        {
           "file": "img/responsive/honda-air-blade-1-ae0443e2d34a-960.webp",
           "width": 960,
           "height": 960,
@@ -1202,6 +1680,12 @@
           "width": 480,
           "height": 480,
           "bytes": 64896
+        },
+        {
+          "file": "img/responsive/honda-vision-1-a4e8c6cd1086-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 142746
         },
         {
           "file": "img/responsive/honda-vision-1-a4e8c6cd1086-960.webp",
@@ -1229,6 +1713,12 @@
           "bytes": 14104
         },
         {
+          "file": "img/responsive/honda-lead-1-c082f2ff444c-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 25742
+        },
+        {
           "file": "img/responsive/honda-lead-1-c082f2ff444c-960.webp",
           "width": 960,
           "height": 960,
@@ -1252,6 +1742,12 @@
           "width": 480,
           "height": 480,
           "bytes": 13280
+        },
+        {
+          "file": "img/responsive/honda-sh-1-79c6a2529eaf-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 23144
         },
         {
           "file": "img/responsive/honda-sh-1-79c6a2529eaf-960.webp",
@@ -1279,6 +1775,12 @@
           "bytes": 71474
         },
         {
+          "file": "img/responsive/yamaha-nouvo-6-1-3373121e591a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 171170
+        },
+        {
           "file": "img/responsive/yamaha-nouvo-6-1-3373121e591a-960.webp",
           "width": 960,
           "height": 960,
@@ -1302,6 +1804,12 @@
           "width": 480,
           "height": 480,
           "bytes": 40988
+        },
+        {
+          "file": "img/responsive/yamaha-nouvo-5-1-a710dc5b137a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 79156
         },
         {
           "file": "img/responsive/yamaha-nouvo-5-1-a710dc5b137a-960.webp",
@@ -1329,6 +1837,12 @@
           "bytes": 64816
         },
         {
+          "file": "img/responsive/yamaha-freego-s-1-c7852de1d3f2-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 139994
+        },
+        {
           "file": "img/responsive/yamaha-freego-s-1-c7852de1d3f2-960.webp",
           "width": 960,
           "height": 960,
@@ -1352,6 +1866,12 @@
           "width": 480,
           "height": 480,
           "bytes": 56006
+        },
+        {
+          "file": "img/responsive/yamaha-janus-1-96d6fcc28560-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 97224
         },
         {
           "file": "img/responsive/yamaha-janus-1-96d6fcc28560-960.webp",
@@ -1379,6 +1899,12 @@
           "bytes": 12054
         },
         {
+          "file": "img/responsive/yamaha-grande-1-caf640c8a0b1-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 21326
+        },
+        {
           "file": "img/responsive/yamaha-grande-1-caf640c8a0b1-960.webp",
           "width": 960,
           "height": 960,
@@ -1402,6 +1928,12 @@
           "width": 480,
           "height": 480,
           "bytes": 23082
+        },
+        {
+          "file": "img/responsive/piaggio-liberty-1-fb727190d05a-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 42200
         },
         {
           "file": "img/responsive/piaggio-liberty-1-fb727190d05a-960.webp",
@@ -1429,6 +1961,12 @@
           "bytes": 14436
         },
         {
+          "file": "img/responsive/piaggio-vespa-lx125-1-4ecb989655e3-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 23566
+        },
+        {
           "file": "img/responsive/piaggio-vespa-lx125-1-4ecb989655e3-960.webp",
           "width": 960,
           "height": 960,
@@ -1454,6 +1992,12 @@
           "bytes": 56594
         },
         {
+          "file": "img/responsive/honda-future-1-2d80ab343c9c-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 135934
+        },
+        {
           "file": "img/responsive/honda-future-1-2d80ab343c9c-960.webp",
           "width": 960,
           "height": 960,
@@ -1477,6 +2021,12 @@
           "width": 480,
           "height": 480,
           "bytes": 33688
+        },
+        {
+          "file": "img/responsive/honda-wave-alpha-1-3dea20ba123c-768.webp",
+          "width": 768,
+          "height": 768,
+          "bytes": 58172
         },
         {
           "file": "img/responsive/honda-wave-alpha-1-3dea20ba123c-960.webp",

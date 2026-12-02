@@ -171,8 +171,7 @@ function vr_fb_admin_post() {
 			if ( is_wp_error( $existing ) ) {
 				$error = $existing;
 			} else {
-				update_option( vr_fb_key('snapshot'), $existing, false );
-				set_transient( vr_fb_key('bikes'), $existing, 300 );
+			vr_fb_cache_bikes( $existing );
 				update_option( vr_fb_key('active'), true, false );
 				$notice = 'Connected to the existing Firebase fleet.';
 			}
@@ -184,9 +183,11 @@ function vr_fb_admin_post() {
 			} else {
 				$slugs = array_column( $existing, 'slug' );
 				$writes = array();
+			$imported = array();
 				$local = json_decode( file_get_contents( __DIR__ . '/bikes.json' ), true );
 				foreach ( $local as $bike ) {
 					if ( in_array( $bike['slug'], $slugs, true ) ) { continue; }
+				$imported[] = $bike;
 					$writes[] = array(
 						'update' => array( 'name' => 'projects/' . vr_fb_config()['project'] . '/databases/(default)/documents/bikes/' . $bike['slug'], 'fields' => vr_fb_fields( $bike ) ),
 						'currentDocument' => array( 'exists' => false ),
@@ -198,7 +199,7 @@ function vr_fb_admin_post() {
 					if ( is_wp_error( $result ) ) { $error = $result; }
 				}
 				if ( ! $error ) {
-					delete_transient( vr_fb_key( 'bikes' ) );
+				vr_fb_cache_bikes( array_merge( $existing, $imported ) );
 					update_option( vr_fb_key( 'active' ), true, false );
 					$notice = count( $writes ) . ' bikes imported. Existing Firebase bikes were preserved.';
 				}

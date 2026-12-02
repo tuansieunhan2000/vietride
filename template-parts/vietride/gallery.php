@@ -9,7 +9,7 @@ $sizes = '(min-width: 1200px) 644px, (min-width: 1024px) 55vw, (min-width: 680px
 	<?php echo vr_image_html($photos[0],$name.' rental bike, photo 1',array('class'=>'vr-gallery-main','data-gallery-main'=>true,'width'=>900,'height'=>900,'fetchpriority'=>'high','sizes'=>$sizes)); ?>
 	<?php if(count($photos)>1): ?>
 	<div class="vr-gallery-controls">
-		<button type="button" class="vr-gallery-arrow" data-gallery-prev aria-label="Previous photo" hidden><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>
+		<button type="button" class="vr-gallery-arrow" data-gallery-prev aria-label="Previous photo" hidden><?php vr_icon('arrow-left-s'); ?></button>
 		<div class="vr-gallery-thumbs" data-gallery-thumbs aria-label="Choose a photo">
 			<?php foreach($photos as $index=>$photo): $display=vr_image_data($photo,array('width'=>900,'sizes'=>$sizes)); ?>
 			<a class="vr-gallery-thumb" href="<?php echo vr_asset($photo); ?>" data-gallery-thumb data-gallery-src="<?php echo esc_url($display['src']); ?>" data-gallery-srcset="<?php echo esc_attr($display['srcset'] ?? ''); ?>" data-gallery-sizes="<?php echo esc_attr($display['sizes'] ?? ''); ?>" data-alt="<?php echo esc_attr($name.' rental bike, photo '.($index+1)); ?>" aria-label="<?php echo esc_attr('View photo '.($index+1).' of '.$name); ?>" <?php if($index===0) echo 'aria-current="true"'; ?>>
@@ -17,7 +17,7 @@ $sizes = '(min-width: 1200px) 644px, (min-width: 1024px) 55vw, (min-width: 680px
 			</a>
 			<?php endforeach; ?>
 		</div>
-		<button type="button" class="vr-gallery-arrow" data-gallery-next aria-label="Next photo" hidden><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
+		<button type="button" class="vr-gallery-arrow" data-gallery-next aria-label="Next photo" hidden><?php vr_icon('arrow-right-s'); ?></button>
 	</div>
 	<?php endif; ?>
 	<span class="screen-reader-text" data-gallery-announcement aria-live="polite"></span>

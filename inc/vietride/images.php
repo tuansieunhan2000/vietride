@@ -12,8 +12,26 @@ function vr_image_manifest() {
 	return $manifest;
 }
 
+function vr_hero_sizes() {
+	return '(min-width: 1280px) 650px, (min-width: 800px) 51vw, (min-width: 660px) 595px, calc(100vw - 3.1rem)';
+}
+function vr_fleet_cover( $source ) {
+	// Only substitute an optimized copy of the exact photo selected in the catalog.
+	$featured = array(
+		'/wp-content/uploads/2026/12/1796202968335_2744593137029587239_2744593137029587239_bfa21721a98ebbc778c31874a2a3488e.jpg' => 'img/fleet/featured-kymco-hermosa.webp',
+		'/wp-content/uploads/2026/12/1796202977502_2744593137029587239_2744593137029587239_56c15cc0e567a5375da091f4d05a4315.jpg' => 'img/fleet/featured-honda-air-blade.webp',
+		'/wp-content/uploads/2026/12/1796202973859_2744593137029587239_2744593137029587239_59b310d4873ca2c76bdac3095352af2d.jpg' => 'img/fleet/featured-honda-air-blade-g4.webp',
+	);
+	$photo = wp_parse_url( $source );
+	if ( in_array( $photo['host'] ?? '', array( 'vietride.vn', 'www.vietride.vn' ), true ) ) {
+		$optimized = $featured[$photo['path'] ?? ''] ?? '';
+		if ( isset( vr_image_manifest()[$optimized] ) ) { return $optimized; }
+	}
+	return $source;
+}
+
 /** Actual painted width of a contained photo, rather than its larger card frame. */
-function vr_fleet_image_sizes( $source ) {
+function vr_fleet_image_sizes( $source, $preview = false ) {
 	$path = ltrim( (string) $source, '/' );
 	$base = trailingslashit( get_theme_file_uri() );
 	if ( strpos( $source, $base ) === 0 ) { $path = substr( $source, strlen( $base ) ); }
@@ -26,15 +44,16 @@ function vr_fleet_image_sizes( $source ) {
 		}
 	}
 	$ratio = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? $meta['width'] / $meta['height'] : 0;
-	$desktop = $ratio ? min( 1, $ratio / ( 4 / 3 ) ) : 1;
-	$mobile = $ratio ? min( 1, $ratio / ( 16 / 11 ) ) : 1;
-	$number = static function ( $value ) { return rtrim( rtrim( number_format( $value, 6, '.', '' ), '0' ), '.' ); };
-	$d = $number( $desktop ); $m = $number( $mobile );
-	return '(min-width: 1200px) ' . $number( 368 * $desktop ) . 'px, '
-		. '(min-width: 1024px) calc((100vw - 96px) / 3 * ' . $d . '), '
-		. '(min-width: 768px) calc((100vw - 52px) / 2 * ' . $d . '), '
-		. '(min-width: 521px) calc((100vw - 60px) / 2 * ' . $d . '), '
-		. 'calc((100vw - 40px) * ' . $m . ')';
+	$scale = $ratio ? min( 1, $ratio ) : 1;
+	$scale = rtrim( rtrim( number_format( $scale, 6, '.', '' ), '0' ), '.' );
+	$sizes = '(min-width: 1280px) ' . ( 364 * (float) $scale ) . 'px, '
+		. '(min-width: 1024px) calc((100vw - 156px) / 3 * ' . $scale . '), ';
+	if ( $preview ) {
+		return $sizes . '(min-width: 768px) calc((100vw - 108px) / 2 * ' . $scale . '), '
+			. 'calc((100vw - 66px) * ' . $scale . ')';
+	}
+	return $sizes . '(min-width: 521px) calc((100vw - 86px) / 2 * ' . $scale . '), '
+		. 'calc((100vw - 55px) * ' . $scale . ')';
 }
 
 /** Data is also used by gallery links to switch srcset together with src. */
@@ -95,7 +114,8 @@ function vr_image_data( $source, $attrs = array() ) {
 function vr_image_html( $source, $alt = '', $attrs = array() ) {
 	$data = vr_image_data( $source, $attrs );
 	$max_width = $attrs['max_width'] ?? 0;
-	unset( $attrs['max_width'] );
+	$inline_avif_media = $attrs['inline_avif_media'] ?? '';
+	unset( $attrs['max_width'], $attrs['inline_avif_media'] );
 	$data = array_merge( array( 'alt' => $alt, 'decoding' => 'async' ), $data, $attrs );
 	$output = '<img';
 	foreach ( $data as $name => $value ) {
@@ -104,7 +124,7 @@ function vr_image_html( $source, $alt = '', $attrs = array() ) {
 		else { $output .= ' ' . esc_attr( $name ) . '="' . esc_attr( $value ) . '"'; }
 	}
 	$output .= '>';
-	// Only the two fixed opening images use picture; gallery img switching stays simple.
+	// Add an AVIF source where the manifest supplies one.
 	$path = ltrim( (string) $source, '/' );
 	$base = trailingslashit( get_theme_file_uri() );
 	if ( strpos( $source, $base ) === 0 ) { $path = substr( $source, strlen( $base ) ); }
@@ -117,7 +137,15 @@ function vr_image_html( $source, $alt = '', $attrs = array() ) {
 			$variants = $bounded ?: array( $variants[0] );
 		}
 		$srcset = implode( ', ', array_map( static function ( $image ) { return get_theme_file_uri( $image['file'] ) . ' ' . $image['width'] . 'w'; }, $variants ) );
-		return '<picture><source type="image/avif" srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( $data['sizes'] ?? '100vw' ) . '">' . $output . '</picture>';
+		$picture = '<picture>';
+		if ( $inline_avif_media ) {
+			$file = get_theme_file_path( $variants[0]['file'] );
+			$bytes = is_readable( $file ) ? file_get_contents( $file ) : false;
+			if ( $bytes ) {
+				$picture .= '<source type="image/avif" media="' . esc_attr( $inline_avif_media ) . '" srcset="data:image/avif;base64,' . base64_encode( $bytes ) . '">';
+			}
+		}
+		return $picture . '<source type="image/avif" srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( $data['sizes'] ?? '100vw' ) . '">' . $output . '</picture>';
 	}
 	return $output;
 }

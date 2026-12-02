@@ -22,13 +22,16 @@ const themeFolders = [
 ];
 const cssInputs = [
   'src/sass/custom-style.scss',
+  'src/sass/_vietride-fonts.scss',
   'css/vietride-base.css',
   'css/vietride-reference.css',
   'css/vietride-nojs.css',
+  'css/vietride-solar.css',
+  'css/vietride-lenis.css',
   'fonts/remix/vietride-icons.css',
   'fonts/remix/vietride-icons.woff2',
 ];
-const jsInput = 'js/vietride.js';
+const jsInputs = ['js/vietride.js', 'js/vietride-motion.js'];
 
 function run(command, args) {
   const result = spawnSync(command, args, { cwd: root, stdio: 'inherit' });
@@ -70,7 +73,7 @@ preview.init({
   }
 
   const watchedFiles = [
-    '*.php', 'style.css', 'screenshot.png', ...cssInputs, jsInput,
+    '*.php', 'style.css', 'screenshot.png', ...cssInputs, ...jsInputs,
     ...themeFolders.filter((folder) => !['css', 'fonts', 'js'].includes(folder)),
     'js/vietride-admin.js', 'css/vietride-admin.css',
   ];
@@ -84,7 +87,7 @@ preview.init({
     clearTimeout(debounce);
     debounce = setTimeout(() => {
       const css = cssInputs.some((input) => changed.has(input));
-      const js = changed.has(jsInput);
+      const js = jsInputs.some((input) => changed.has(input));
       changed.clear();
       try {
         updateTheme({ css, js });

@@ -1,34 +1,4 @@
 (() => {
-  // Animate on first entry only. Before observation, all content stays readable.
-  if ('IntersectionObserver' in window) {
-    const targets = [
-      '.service__image', '.service__content > :is(h2, p)', '.service__list li',
-      '.vr-editorial h1', '.vr-editorial h2', '.vr-steps li', '.vr-bike',
-      '.vr-guide-group', '.vr-routes article', '.vr-reviews figure',
-      '.vr-story-photo', '.vr-stats', '#contact address',
-      '.vr-product-gallery', '.vr-landscape',
-    ];
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        if (reduceMotion.matches) continue;
-        const element = entry.target;
-        element.classList.add('vr-in-view');
-        const clear = event => {
-          if (event.target !== element || event.animationName !== 'vr-enter') return;
-          element.classList.remove('vr-in-view');
-          element.removeEventListener('animationend', clear);
-          element.removeEventListener('animationcancel', clear);
-        };
-        element.addEventListener('animationend', clear);
-        element.addEventListener('animationcancel', clear);
-      }
-    });
-    document.querySelectorAll(targets.join(', ')).forEach(element => observer.observe(element));
-  }
-
   // On narrow screens WordPress scrolls its admin bar out of the viewport.
   // Reserve only the part still visible, for both the header and the drawer.
   const adminBar = document.getElementById('wpadminbar');
@@ -133,6 +103,71 @@
       sections.filter(Boolean).forEach(section => topics.observe(section));
     }
   }
+  document.querySelectorAll('[data-hero-carousel]').forEach(carousel => {
+    const stage = carousel.querySelector('[data-hero-stage]');
+    const slides = [...stage.querySelectorAll('[data-hero-slide]')];
+    const images = slides.map(slide => slide.querySelector('img'));
+    const bikeName = carousel.querySelector('[data-hero-bike-name]');
+    const total = slides.length;
+    let current = 0;
+    let swipeStart;
+    let ignoreClickUntil = 0;
+
+    function selectBike(index, focus = false) {
+      current = (index + total) % total;
+      slides.forEach((slide, i) => {
+        let position = (i - current + total) % total;
+        if (position > total / 2) position -= total;
+        slide.dataset.position = position;
+        slide.inert = Math.abs(position) > 1;
+        const image = images[i];
+        if (position === 0 && carousel.dataset.heroSizes && image.sizes !== carousel.dataset.heroSizes) {
+          image.sizes = carousel.dataset.heroSizes;
+          image.loading = 'eager';
+        }
+        if (!slide.inert && image.dataset.src) {
+          if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+          image.src = image.dataset.src;
+          delete image.dataset.src;
+        }
+        if (position === 0) slide.setAttribute('aria-current', 'true');
+        else slide.removeAttribute('aria-current');
+      });
+      bikeName.textContent = slides[current].dataset.bikeName;
+      if (focus) slides[current].focus({ preventScroll: true });
+    }
+
+    stage.addEventListener('click', event => {
+      // A completed swipe can still generate a click on the link it started on.
+      if (event.detail > 0 && Date.now() < ignoreClickUntil) event.preventDefault();
+    });
+    carousel.querySelector('[data-hero-prev]').addEventListener('click', () => selectBike(current - 1));
+    carousel.querySelector('[data-hero-next]').addEventListener('click', () => selectBike(current + 1));
+    carousel.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      selectBike(current + direction, slides.includes(event.target));
+    });
+    stage.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' || !event.isPrimary) return;
+      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      ignoreClickUntil = 0;
+    });
+    stage.addEventListener('pointercancel', () => { swipeStart = undefined; });
+    stage.addEventListener('pointerup', event => {
+      if (event.pointerId !== swipeStart?.id) return;
+      const x = event.clientX - swipeStart.x;
+      const y = event.clientY - swipeStart.y;
+      swipeStart = undefined;
+      if (Math.abs(x) < 36 || Math.abs(x) <= Math.abs(y)) return;
+      ignoreClickUntil = Date.now() + 400;
+      selectBike(current + (x < 0 ? 1 : -1));
+    });
+
+    selectBike(0);
+    bikeName.parentElement.hidden = false;
+  });
   document.querySelectorAll('[data-bike-gallery]').forEach(gallery => {
     const main = gallery.querySelector('[data-gallery-main]');
     const thumbnails = [...gallery.querySelectorAll('[data-gallery-thumb]')];
@@ -182,20 +217,54 @@
   });
   document.querySelectorAll('[data-fleet]').forEach(fleet => {
     const controls = fleet.querySelector('.vr-filters');
+    const row = fleet.querySelector('.vr-bikes');
+    const shelf = fleet.querySelector('.vr-shelf-controls');
+    const previous = shelf?.querySelector('[data-shelf-prev]');
+    const next = shelf?.querySelector('[data-shelf-next]');
+    function updateShelf() {
+      if (!shelf) return;
+      const limit = row.scrollWidth - row.clientWidth;
+      shelf.hidden = limit <= 1;
+      previous.setAttribute('aria-disabled', String(row.scrollLeft < 2));
+      next.setAttribute('aria-disabled', String(row.scrollLeft >= limit - 2));
+    }
+    if (shelf) {
+      shelf.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button || button.getAttribute('aria-disabled') === 'true') return;
+        const card = row.querySelector('.vr-bike:not([hidden])');
+        if (!card) return;
+        const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap);
+        row.scrollBy({ left: (button === previous ? -1 : 1) * step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      });
+      row.addEventListener('scroll', updateShelf, { passive: true });
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(updateShelf).observe(row);
+      } else {
+        window.addEventListener('resize', updateShelf);
+        requestAnimationFrame(updateShelf);
+      }
+    }
     controls.hidden = false;
     controls.addEventListener('click', event => {
       const chosen = event.target.closest('[data-filter]');
       if (!chosen) return;
+      const extra = row.querySelector('[data-fleet-extra]');
+      if (extra) extra.replaceWith(extra.content);
       controls.querySelectorAll('button').forEach(btn => btn.setAttribute('aria-pressed', String(btn === chosen)));
       let count = 0;
       fleet.querySelectorAll('[data-tags]').forEach(card => {
         card.hidden = chosen.dataset.filter !== 'all' && !card.dataset.tags.split(' ').includes(chosen.dataset.filter);
         if (!card.hidden) {
           count++;
-          if (fleet.classList.contains('vr-preview') && count > 3) card.hidden = true;
+          if (shelf && count > 3) card.hidden = true;
         }
       });
-      const prefix = fleet.classList.contains('vr-preview') && count > 3 ? 'Showing 3 of ' : '';
+      if (shelf) {
+        row.scrollLeft = 0;
+        updateShelf();
+      }
+      const prefix = shelf && count > 3 ? 'Showing 3 of ' : '';
       fleet.querySelector('output').textContent = prefix + count + ' bikes';
     });
   });
