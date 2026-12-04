@@ -39,7 +39,7 @@ When moving the site from Local to production, migrate the WordPress media files
 
 ## Rental rates, availability and photos
 
-Each bike has optional price_daily, price_weekly and price_monthly fields. Enter the total for each period as whole VND amounts without thousands separators. An empty field displays Contact for rates. Legacy price notes are preserved and shown when all three rates are empty.
+Each bike has optional price_daily, price_weekly and price_monthly fields. Enter the total for each period as whole VND amounts without thousands separators. An empty field displays Not Available. Legacy price notes are preserved and shown when all three rates are empty.
 
 Availability is separate from visibility. Available allows a rental enquiry, Currently unavailable invites customers to enquire about future dates, and Check availability is the default for existing bikes whose actual availability has not been confirmed. Unpublishing still hides the entire listing.
 

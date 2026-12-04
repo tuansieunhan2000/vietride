@@ -31,9 +31,13 @@ $index = 0;
         $visible = abs($position) <= 1;
         $src = $visible ? 'src' : 'data-src';
         $srcset = $visible ? 'srcset' : 'data-srcset';
+        $avif = array_filter(vr_image_manifest()[$image]['avif_variants'] ?? array(), static function ($variant) { return $variant['width'] <= 640; });
+        $avif_srcset = implode(', ', array_map(static function ($variant) { return get_theme_file_uri($variant['file']) . ' ' . $variant['width'] . 'w'; }, $avif));
     ?>
       <a class="vr-hero-slide" data-hero-slide data-position="<?php echo esc_attr($position); ?>" data-bike-name="<?php echo esc_attr($name); ?>" href="<?php echo vr_url('motorbikes/'.$slug.'/'); ?>" aria-label="<?php echo esc_attr('View '.$name); ?>" <?php if (!$visible) echo 'inert'; ?> >
+        <picture><?php if ($avif_srcset) : ?><source type="image/avif" <?php echo $srcset; ?>="<?php echo esc_attr($avif_srcset); ?>" sizes="<?php echo esc_attr($position === 0 ? $sizes : $side_sizes); ?>"><?php endif; ?>
         <img alt="" width="800" height="896" decoding="async" draggable="false" <?php echo $position === 0 ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'; ?> <?php echo $src; ?>="<?php echo esc_url($photo['src']); ?>" <?php if (!empty($photo['srcset'])) : echo $srcset; ?>="<?php echo esc_attr($photo['srcset']); ?>" sizes="<?php echo esc_attr($position === 0 ? $sizes : $side_sizes); ?>"<?php endif; ?>>
+        </picture>
       </a>
     <?php endforeach; ?>
   </div>

@@ -13,7 +13,7 @@ function vr_data( $name ) {
 function vr_url( $path = '' ) { return esc_url( home_url( '/' . ltrim( $path, '/' ) ) ); }
 function vr_asset( $file ) { return esc_url( preg_match( '~^https?://~i', $file ) ? $file : get_theme_file_uri( $file ) ); }
 function vr_map_url() {
-	return 'https://www.google.com/maps/search/?api=1&query=40+Nguyen+Ba+Huan+An+Khanh+Ho+Chi+Minh+70000+Vietnam';
+	return 'https://maps.app.goo.gl/GcZ51fseMzWMfEHS7';
 }
 require_once __DIR__ . '/images.php';
 function vr_srcset( $stem ) {

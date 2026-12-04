@@ -90,7 +90,7 @@ function vr_fb_admin_post() {
 	$filter_slug = '';
 	if ( $_SERVER['REQUEST_METHOD'] === 'POST' ) {
 		$action = sanitize_key( wp_unslash( $_POST['vr_action'] ?? '' ) );
-		if ( ! in_array( $action, array( 'settings', 'save', 'filters', 'sync', 'seed' ), true ) ) {
+		if ( ! in_array( $action, array( 'settings', 'save', 'filters', 'sync', 'seed', 'delete' ), true ) ) {
 			$error = new WP_Error( 'action', 'Unknown fleet action.' );
 		}
 		if ( $action === 'settings' ) {
@@ -154,6 +154,10 @@ function vr_fb_admin_post() {
 				}
 			}
 		}
+		if ( $action === 'delete' ) {
+   $result = vr_fb_delete( sanitize_title( wp_unslash( $_POST['slug'] ?? '' ) ), sanitize_text_field( wp_unslash( $_POST['version'] ?? '' ) ) );
+   if ( is_wp_error( $result ) ) { $error = $result; } else { $notice = 'Bike deleted from Firebase. Photos were preserved.'; }
+  }
 		if ( $action === 'filters' ) {
 			$filter_slug = sanitize_title( wp_unslash( $_POST['slug'] ?? '' ) );
 			$version = sanitize_text_field( wp_unslash( $_POST['version'] ?? '' ) );
@@ -353,6 +357,13 @@ function vr_fb_admin_bike_row( $record ) {
 		<td><div class="vr-admin-row-actions">
 			<a class="button button-small" href="<?php echo esc_url( add_query_arg( 'bike', $slug, vr_fb_admin_url() ) . '#vr-bike-editor' ); ?>" data-editor-mode="edit" aria-label="<?php echo esc_attr( 'Edit ' . $name . ' ' . $record['engine'] ); ?>">Edit</a>
 			<a class="button button-small" href="<?php echo esc_url( add_query_arg( 'duplicate', $slug, vr_fb_admin_url() ) . '#vr-bike-editor' ); ?>" data-editor-mode="duplicate" aria-label="<?php echo esc_attr( 'Duplicate ' . $name . ' ' . $record['engine'] ); ?>">Duplicate</a>
+   <form method="post" action="<?php echo esc_url( vr_fb_admin_url() ); ?>" data-delete-bike>
+    <?php wp_nonce_field( 'vr_firebase_admin' ); ?>
+    <input type="hidden" name="vr_action" value="delete">
+    <input type="hidden" name="slug" value="<?php echo esc_attr( $slug ); ?>">
+    <input type="hidden" name="version" value="<?php echo esc_attr( $record['_version'] ?? '' ); ?>">
+    <button type="submit" class="button button-small button-link-delete" aria-label="<?php echo esc_attr( 'Delete ' . $name ); ?>">Delete</button>
+   </form>
 		</div></td>
 	</tr>
 	<?php
@@ -380,7 +391,7 @@ function vr_fb_admin_editor( $bike, $mode, $open ) {
 				<?php foreach(array('price_daily'=>'1 day', 'price_weekly'=>'1 week', 'price_monthly'=>'1 month') as $field=>$label): ?>
 				<label for="<?php echo esc_attr($field); ?>"><?php echo esc_html($label); ?><input type="number" min="0" max="999999999999" step="1" id="<?php echo esc_attr($field); ?>" name="<?php echo esc_attr($field); ?>" value="<?php echo esc_attr($bike[$field] ?? ''); ?>"></label>
 				<?php endforeach; ?>
-			</div><p class="description">Enter the total price for each rental period. Leave blank to show “Contact for rates”.</p></td></tr>
+			</div><p class="description">Enter the total price for each rental period. Leave blank to show “Not Available”.</p></td></tr>
 			<tr><th><label for="availability">Rental availability</label></th><td><select name="availability" id="availability">
 				<?php foreach(vr_availability_options() as $value=>$label): ?><option value="<?php echo esc_attr($value); ?>" <?php selected($bike['availability'] ?? 'on_request', $value); ?>><?php echo esc_html($label); ?></option><?php endforeach; ?>
 			</select><p class="description">Currently unavailable bikes remain visible, with an enquiry button to check future dates. Visibility below controls whether the listing is published.</p></td></tr>

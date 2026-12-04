@@ -60,7 +60,7 @@
   --vr-image-surface: #f2f2f3;
   --vr-radius: .3rem;
   --vr-photo-radius: .35rem;
-  --vr-stock: #e5e1d8;
+  --vr-stock: var(--vr-image-surface);
   --vr-print: #191918;
   --vr-serif: Georgia, "Times New Roman", serif;
   --vr-font: "Inter", system-ui, sans-serif;
@@ -2921,5 +2921,42 @@ body:not(.home):not(.page-template-template-home) .wrapper:first-of-type:not(#wr
 @media (max-width: 767px) {
   .vr-contact-layout {
     grid-template-columns: 1fr;
+  }
+}
+.vr-rent-dialog {
+  width: min(440px, 100% - 2rem);
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--vr-border);
+  background: var(--vr-paper);
+  color: var(--vr-ink);
+}
+
+.vr-rent-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.vr-rent-dialog .vr-contact-links {
+  position: static;
+  display: grid;
+  width: auto;
+  max-height: none;
+  padding: 0.5rem 0;
+  box-shadow: none;
+  border: 0;
+}
+
+.vr-rent-dialog button {
+  float: right;
+  padding: 0.5rem 0.8rem;
+  color: var(--vr-ink);
+  background: var(--vr-raised);
+  border: 1px solid var(--vr-control-border);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
   }
 }

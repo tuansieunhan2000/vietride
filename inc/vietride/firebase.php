@@ -168,6 +168,19 @@ function vr_fb_save( $bike, $create = false, $version = '' ) {
 	$bike['_version'] = $result['updateTime'] ?? '';
 	return $bike;
 }
+function vr_fb_delete( $slug, $version ) {
+ if ( $slug === '' || $version === '' ) { return new WP_Error( 'version', 'Reload the fleet before deleting this bike.' ); }
+ $result = vr_fb_request( vr_fb_collection() . '/' . rawurlencode( $slug ) . '?currentDocument.updateTime=' . rawurlencode( $version ), array( 'method' => 'DELETE' ) );
+ if ( is_wp_error( $result ) ) {
+  if ( in_array( $result->get_error_data(), array( 'FAILED_PRECONDITION', 'NOT_FOUND', 'ABORTED' ), true ) ) { return new WP_Error( 'stale_bike', 'This bike changed. Reload the fleet before deleting it.' ); }
+  return $result;
+ }
+ $snapshot = get_option( vr_fb_key( 'snapshot' ), array() );
+ vr_fb_cache_bikes( array_values( array_filter( $snapshot, static function ( $bike ) use ( $slug ) { return $bike['slug'] !== $slug; } ) ) );
+ update_option( vr_fb_key( 'active' ), true, false );
+ vr_fb_schedule_refresh();
+ return true;
+}
 function vr_fb_save_filters( $slug, $filters, $version ) {
 	if ( $slug === '' || $version === '' ) {
 		return new WP_Error( 'filters', 'Reload VietRide Bikes before saving these filters.' );

@@ -1,6 +1,6 @@
 <section class="header__container" aria-labelledby="vr-hero-title">
   <div class="vr-hero-backdrop" aria-hidden="true">
-    <?php echo vr_image_html('img/saigon-streets.jpg', '', array('width'=>1000, 'height'=>633, 'sizes'=>'(max-width: 520px) 480px, 640px', 'max_width'=>640, 'fetchpriority'=>'high', 'inline_avif_media'=>'(max-width: 799px)')); ?>
+    <?php echo vr_image_html('img/saigon-streets.jpg', '', array('width'=>1000, 'height'=>633, 'sizes'=>'(max-width: 520px) 480px, 640px', 'max_width'=>640, 'fetchpriority'=>'high')); ?>
   </div>
   <div class="vr-wrap vr-hero-inner">
     <div class="header__content">

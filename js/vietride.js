@@ -125,6 +125,12 @@
           image.sizes = carousel.dataset.heroSizes;
           image.loading = 'eager';
         }
+        const source = slide.querySelector('source');
+        if (source && position === 0) source.sizes = carousel.dataset.heroSizes;
+        if (!slide.inert && source?.dataset.srcset) {
+          source.srcset = source.dataset.srcset;
+          delete source.dataset.srcset;
+        }
         if (!slide.inert && image.dataset.src) {
           if (image.dataset.srcset) image.srcset = image.dataset.srcset;
           image.src = image.dataset.src;
@@ -268,4 +274,19 @@
       fleet.querySelector('output').textContent = prefix + count + ' bikes';
     });
   });
+})();
+
+(() => {
+ const dialog = document.getElementById('vr-rent-dialog');
+ if (!dialog?.showModal) return;
+ document.querySelectorAll('[data-rent-contact]').forEach(link => link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const name = link.dataset.bikeName;
+  const message = 'Hi VietRide, I’d like to rent ' + (name ? 'the ' + name : 'a bike') + '. My dates are ';
+  dialog.querySelector('[data-rent-whatsapp]').href = 'https://wa.me/84333578594?text=' + encodeURIComponent(message);
+  dialog.querySelector('[data-rent-email]').href = 'mailto:hello@vietride.vn?subject=' + encodeURIComponent(name ? 'Bike rental: ' + name : 'Bike rental enquiry') + '&body=' + encodeURIComponent(message);
+  dialog.showModal();
+ }));
+ dialog.querySelector('[data-close-contact]').addEventListener('click', () => dialog.close());
 })();

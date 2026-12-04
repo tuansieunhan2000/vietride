@@ -14,5 +14,5 @@
 <nav id="vr-menu" data-lenis-prevent aria-label="Main navigation"><?php foreach (array('Motorbikes'=>'motorbikes/','How it works'=>'#how-it-work','Info Hub'=>'guides/','Routes'=>'routes/','Reviews'=>'#testimonials','About'=>'#about','Contact'=>'#contact') as $name=>$url) : ?>
 <a href="<?php echo vr_url($url); ?>"><?php echo esc_html($name); ?></a><?php endforeach; ?></nav>
 <div class="vr-nav-shade" hidden></div>
-<a class="vr-nav-rent vr-btn" href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">Rent a Bike <?php vr_icon('arrow-right'); ?></a>
+<a class="vr-nav-rent vr-btn" href="<?php echo vr_url('#contact'); ?>" data-rent-contact>Rent a Bike <?php vr_icon('arrow-right'); ?></a>
 </div></header>

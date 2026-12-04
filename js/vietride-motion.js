@@ -24,6 +24,18 @@
     });
     for (const target of targets) observer.observe(target);
   }
+  document.querySelector('#vr-menu')?.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!lenis || !link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (link.target && link.target !== '_self')) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || !url.hash) return;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(url.hash.slice(1))); } catch { return; }
+    if (!target) return;
+    event.preventDefault();
+    if (location.hash !== url.hash) history.pushState(null, '', url.hash);
+    lenis.scrollTo(target, { duration: 1.1, lerp: 0 });
+  });
   motion.addEventListener('change', update);
   desktop.addEventListener('change', update);
   update();

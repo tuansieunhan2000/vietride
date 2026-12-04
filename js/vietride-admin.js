@@ -306,7 +306,8 @@
     const action = submitted.elements.vr_action?.value;
     if (!action) return;
     event.preventDefault();
-    if (pending || (action === 'settings' && !editor.hidden && !canLeave())) return;
+    if (pending || (['settings', 'delete'].includes(action) && !editor.hidden && !canLeave())) return;
+    if (action === 'delete' && !window.confirm('Delete ' + record(submitted.closest('[data-bike]')).brand + ' ' + record(submitted.closest('[data-bike]')).name + '? This removes the bike from the fleet. Photos will be kept.')) return;
 
     const savingBike = submitted === form;
     const savingFilters = action === 'filters';
@@ -321,7 +322,7 @@
     button.disabled = true;
     submitted.setAttribute('aria-busy', 'true');
     if (controls) controls.disabled = true;
-    setStatus(status, savingFilters ? 'Saving filters…' : (savingBike ? 'Saving bike…' : 'Updating Firebase…'));
+    setStatus(status, savingFilters ? 'Saving filters…' : (savingBike ? 'Saving bike…' : (action === 'delete' ? 'Deleting bike…' : 'Updating Firebase…')));
 
     try {
       const response = await fetch(admin.dataset.ajaxUrl, { method: 'POST', body: data, credentials: 'same-origin' });
@@ -357,7 +358,7 @@
         }
       } else {
         if (typeof details.tools === 'string') tools.innerHTML = details.tools;
-        if (action === 'settings') hideEditor(false);
+        if (action === 'settings' || action === 'delete') hideEditor(false);
       }
       setStatus(status, details.message, 'success');
     } catch (error) {

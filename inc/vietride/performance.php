@@ -52,6 +52,9 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'vr-lenis', get_theme_file_uri( 'js/vendor/lenis.min.js' ), array(), filemtime( get_theme_file_path( 'js/vendor/lenis.min.js' ) ), true );
 		wp_enqueue_script( 'vr-motion', get_theme_file_uri( 'js/vietride-motion.min.js' ), array( 'vr-lenis' ), filemtime( get_theme_file_path( 'js/vietride-motion.min.js' ) ), true );
 	}
+	foreach ( array( 'vr-navigation', 'vr-lenis', 'vr-motion' ) as $handle ) {
+		wp_script_add_data( $handle, 'strategy', 'defer' );
+	}
 }, 100 );
 
 add_filter( 'wp_preload_resources', function ( $resources ) {
@@ -59,9 +62,18 @@ add_filter( 'wp_preload_resources', function ( $resources ) {
 		$fonts = is_front_page() ? array( 'montserrat' ) : array( 'montserrat', 'inter' );
 		foreach ( $fonts as $family ) {
 			$font = array( 'href' => get_theme_file_uri( "fonts/vietride/{$family}-latin.woff2" ), 'as' => 'font', 'type' => 'font/woff2', 'crossorigin' => 'anonymous' );
-			if ( is_front_page() ) { $font['media'] = '(min-width: 800px)'; }
 			$resources[] = $font;
 		}
 	}
 	return $resources;
 } );
+
+/** Discover the decorative hero image before parsing the body, without embedding it in HTML. */
+add_action( 'wp_head', function () {
+ if ( ! is_front_page() || ! vr_lightweight_page() ) { return; }
+ $entry = vr_image_manifest()['img/saigon-streets.jpg'] ?? array();
+ $variants = array_values( array_filter( $entry['avif_variants'] ?? array(), static function ( $image ) { return $image['width'] <= 640; } ) );
+ if ( ! $variants ) { return; }
+ $srcset = implode( ', ', array_map( static function ( $image ) { return get_theme_file_uri( $image['file'] ) . ' ' . $image['width'] . 'w'; }, $variants ) );
+ echo '<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="' . esc_url( get_theme_file_uri( $variants[0]['file'] ) ) . '" imagesrcset="' . esc_attr( $srcset ) . '" imagesizes="(max-width: 520px) 480px, 640px">' . "\n";
+}, 2 );

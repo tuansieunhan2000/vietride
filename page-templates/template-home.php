@@ -67,7 +67,7 @@ get_header(); ?>
   </details><?php endif; ?>
 </div></section>
 <section id="about" class="vr-wrap vr-section vr-split">
-<?php echo vr_image_html('img/vietride-story.webp','VietRide in Vietnam',array('class'=>'vr-story-photo','width'=>640,'height'=>640,'loading'=>'lazy','sizes'=>'(min-width: 1200px) 536px, (min-width: 768px) 48vw, calc(100vw - 40px)')); ?>
+<?php echo vr_image_html('img/vietride-story.webp','VietRide in Vietnam',array('class'=>'vr-story-photo','width'=>640,'height'=>640,'max_width'=>960,'loading'=>'lazy','sizes'=>'(min-width: 1200px) 536px, (min-width: 768px) 48vw, calc(100vw - 40px)')); ?>
 <div>
 	<p class="vr-kicker">About VietRide</p>
 	<h2>Founded by riders. Inspired by Vietnam.</h2>
@@ -83,8 +83,7 @@ get_header(); ?>
       <h2 id="vr-contact-title">Ready to ride?</h2>
       <p class="vr-lead">Pick your bike and start exploring Ho Chi Minh City.</p>
       <div class="vr-actions">
-        <a class="vr-btn" href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">Rent a Bike <?php vr_icon('whatsapp'); ?></a>
-        <a class="vr-link" href="mailto:hello@vietride.vn">Contact VietRide <?php vr_icon('mail'); ?></a>
+        <a class="vr-btn" href="<?php echo vr_url('#contact'); ?>" data-rent-contact>Rent a Bike <?php vr_icon('arrow-right'); ?></a>
       </div>
     </div>
     <address id="location">
@@ -93,7 +92,7 @@ get_header(); ?>
       <p>Daily, 9:00 AM – 6:00 PM</p>
       <a class="vr-link" href="<?php echo esc_url(vr_map_url()); ?>" target="_blank" rel="noopener noreferrer">Directions on Google Maps <?php vr_icon('arrow-right-up'); ?></a>
       <div class="vr-shop-details">
-        <p><a href="tel:+84333578594">+84 333 578 594</a> · <a href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://zalo.me/0333578594" target="_blank" rel="noopener noreferrer">Zalo</a></p>
+        <p><a href="tel:+84333578594">+84 333 578 594</a> · <a href="https://wa.me/message/63RJ2KOQ6SMPG1" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <a href="https://zalo.me/0333578594" target="_blank" rel="noopener noreferrer">Zalo</a> · <a href="mailto:hello@vietride.vn">Email</a></p>
       </div>
     </address>
   </div>
